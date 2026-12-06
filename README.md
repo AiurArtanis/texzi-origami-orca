@@ -5,12 +5,12 @@
 <h1>Texzi Origami Glass · Orca 折纸玻璃主题套件</h1>
 
 <p>
-  <strong>将 <a href="https://github.com/AiurArtanis/texzi">Texzi</a> 的「折纸玻璃 · Origami Glass」视觉系统原生带入 <a href="https://www.onorca.dev">Orca</a></strong><br/>
+  <strong>将 <a href="https://github.com/AiurArtanis/texzi">Texzi</a> 的「折纸玻璃 · Origami Glass」视觉系统原生带入 <a href="https://orca.dev">Orca</a></strong><br/>
   5 套主题色系 × 浅 / 深 10 套全量界面与终端配色 · 50+ 文件微芯片徽章 · 一键同步外观面板
 </p>
 
 <p>
-  <a href="https://www.onorca.dev/plugins/AiurArtanis/texzi-origami-orca">
+  <a href="https://orca.dev/plugins/aiurartanis/texzi-origami-orca">
     <img src="https://img.shields.io/badge/Orca-%3E%3D1.4.274-5B50E6?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjYiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" alt="Orca >= 1.4.274" />
   </a>
   <img src="https://img.shields.io/badge/Themes-10%20App%20%2B%2010%20Terminal-2552B8?style=flat-square" alt="10 App + 10 Terminal Themes" />
@@ -62,9 +62,15 @@
 orca plugin install AiurArtanis/texzi-origami-orca
 ```
 
-### 方式二：在 Orca 插件目录中安装
+> 首次安装带 `trusted-worker` 的插件时，CLI 会展示权限明细并给出带 `--approve` 指纹的确认命令，核对无误后复跑即可完成安装。
 
-打开 [Orca 插件页面](https://www.onorca.dev/plugins/AiurArtanis/texzi-origami-orca)，或在 Orca 客户端内进入 **Settings → Plugins**，搜索 **`Texzi Origami Glass`** 并一键安装。
+### 方式二：在 Orca 客户端中安装
+
+- **社区插件目录**：访问 [Orca 插件页面](https://orca.dev/plugins/aiurartanis/texzi-origami-orca)，或在 Orca 客户端内进入 **Settings → Plugins** 搜索 **`Texzi Origami Glass`**。
+- **Git URL 直接安装**：进入 **Settings → Plugins → Add plugin → From a Git URL…**，粘贴以下地址并安装：
+  ```text
+  https://github.com/AiurArtanis/texzi-origami-orca#v1.1.0
+  ```
 
 > 💡 安装后即可在侧边栏打开 **「Texzi 外观」** 面板，或在底部状态栏直接点击 `柔光缎带 · 浅色`（随当前配色自动更新）快速切换浅色 / 深色。
 
@@ -208,5 +214,5 @@ orca plugin validate . --json
 ---
 
 <div align="center">
-  <sub>Made with Origami Glass DNA from <a href="https://github.com/AiurArtanis/texzi">Texzi</a> · Built for <a href="https://www.onorca.dev">Orca</a></sub>
+  <sub>Made with Origami Glass DNA from <a href="https://github.com/AiurArtanis/texzi">Texzi</a> · Built for <a href="https://orca.dev">Orca</a></sub>
 </div>
