@@ -1,0 +1,57 @@
+name: 🐛 问题反馈 / Bug Report
+description: 反馈配色异常、对比度不足、Orca 兼容问题或面板显示 Bug
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！本仓库**欢迎提交 Issue**，但不接受外部 Pull Request（详见 [CONTRIBUTING.md](../../CONTRIBUTING.md)）。
+        请尽量补充 Orca 版本、触发配色及截图，以便快速复现和修复。
+
+  - type: input
+    id: orca-version
+    attributes:
+      label: Orca 版本与操作系统
+      description: 例如：Orca 1.4.292 · Windows 11 / macOS 15
+      placeholder: "Orca 1.4.292 / Windows 11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: palette
+    attributes:
+      label: 出现问题的配色主题
+      multiple: true
+      options:
+        - 柔光缎带 · 浅色 (Soft Ribbon Light)
+        - 柔光缎带 · 深色 (Soft Ribbon Dark)
+        - 靛蓝夜海 · 浅色 (Indigo Sea Light)
+        - 靛蓝夜海 · 深色 (Indigo Sea Dark)
+        - 秋日暖照 · 浅色 (Autumn Glow Light)
+        - 秋日暖照 · 深色 (Autumn Glow Dark)
+        - 酒红琥珀 · 浅色 (Burgundy Amber Light)
+        - 酒红琥珀 · 深色 (Burgundy Amber Dark)
+        - 素白微岚 · 浅色 (Mist White Light)
+        - 素白微岚 · 深色 (Mist White Dark)
+        - 文件徽章图标 / 「Texzi 外观」面板 / 全部主题
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      description: 描述在哪个界面（编辑器、Diff、终端、对话区、侧栏、外观面板等）出现了什么视觉或功能问题。
+      placeholder: |
+        1. 切换到 ...
+        2. 打开 ...
+        3. 观察到 ...（期望看到 ...）
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或补充信息（可选）
+      description: 直接拖拽或粘贴截图即可（请注意遮盖私密项目名或敏感信息）。

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 阅读贡献与反馈规则 (Issues Only)
+    url: https://github.com/AiurArtanis/texzi-origami-orca/blob/main/CONTRIBUTING.md
+    about: 了解为什么本仓库仅接受 Issue、不接受 Pull Request，以及 Fork 许可说明
+  - name: 🎨 上游设计系统 · Texzi
+    url: https://github.com/AiurArtanis/texzi
+    about: 查看折纸玻璃（Origami Glass）视觉系统的上游开源项目 Texzi

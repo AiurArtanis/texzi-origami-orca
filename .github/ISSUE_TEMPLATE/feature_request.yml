@@ -1,0 +1,33 @@
+name: 💡 建议与图标需求 / Feature Request
+description: 提出体验优化建议、新增文件扩展名徽章或配色微调想法
+title: "[Suggestion] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出改进建议或新增常见文件扩展名的 Texzi 徽章需求！
+        注：本仓库**仅接受 Issue，不接受外部 Pull Request**（详见 [CONTRIBUTING.md](../../CONTRIBUTING.md)）。
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议类型
+      options:
+        - 新增文件类型徽章图标（如 .zig / .svelte 等）
+        - 语法高亮 / Diff / 终端配色优化
+        - 「Texzi 外观」面板或命令交互体验
+        - 与新版本 Orca 特性的适配
+        - 其他建议
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 详细说明
+      description: 请说明你希望改善的使用场景和具体需求。
+      placeholder: |
+        例如：希望能为 `.zig` / `.nix` 补充对应的 Texzi 文件徽章图标……
+    validations:
+      required: true

@@ -1,0 +1,48 @@
+name: Issues Only (Auto-Close External PRs)
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close-external-pr:
+    if: github.event.pull_request.user.login != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment and close external PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = [
+              '感谢你的关注与热心贡献！🙏',
+              '',
+              '本仓库采用 **「接受 Issue，不接受外部 Pull Request」** 的维护策略（详见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)）：所有主题色板、终端配色与图标产物均由上游 Texzi 折纸玻璃设计系统单一真源自动生成，并统一执行对比度与 Orca 渲染守卫审计。',
+              '',
+              '- 如果你发现了 Bug、对比度问题，或希望新增文件徽章 / 优化建议，欢迎前往 [**Issues**](https://github.com/AiurArtanis/texzi-origami-orca/issues/new/choose) 提交反馈。',
+              '- 如果你希望自行魔改或发布定制版，欢迎在 MIT 协议下 **Fork 本仓库** 自由维护。',
+              '',
+              '---',
+              '',
+              'Thank you for your interest in **Texzi Origami Glass for Orca**!',
+              '',
+              'This repository accepts **Issues only** and does not accept external Pull Requests (see [`CONTRIBUTING.md`](./CONTRIBUTING.md)). All themes and assets are generated from the upstream Texzi design system source of truth to keep visual tokens and contrast audits consistent.',
+              '',
+              'Please feel free to open an [**Issue**](https://github.com/AiurArtanis/texzi-origami-orca/issues/new/choose) to report bugs or share suggestions, or fork the repository under the MIT License for your own customization.'
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.payload.pull_request.number,
+              body
+            });
+
+            await github.rest.pulls.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+              state: 'closed'
+            });
