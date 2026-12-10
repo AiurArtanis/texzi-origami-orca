@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "texzi-origami-orca",
   "name": "Texzi Origami Glass",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "把 Texzi「折纸玻璃」设计 DNA 带进 Orca：「Texzi 外观」面板一键切换 5 套配色 × 浅/深（界面、编辑器、终端同步），不透明纸面、132° 外框洗色取样、z-ribbon 活动标签、文件类型徽章与无斜体 CJK 语法色。",
   "author": {
     "name": "AiurArtanis",
@@ -201,6 +201,10 @@
         "title": "Texzi：切换浅色 / 深色"
       },
       {
+        "id": "texzi.statusBar.toggle",
+        "title": "Texzi：显示 / 隐藏状态栏配色"
+      },
+      {
         "id": "texzi.palette.soft-ribbon",
         "title": "Texzi 配色：柔光缎带"
       },
@@ -224,9 +228,9 @@
     "statusBarItems": [
       {
         "id": "palette",
-        "text": "柔光缎带 · 浅色",
+        "text": "Texzi",
         "icon": "layers",
-        "tooltip": "Texzi 折纸玻璃（点击切换浅色 / 深色）",
+        "tooltip": "Texzi 折纸玻璃",
         "command": "texzi.toggleMode"
       }
     ]
