@@ -69,7 +69,7 @@ orca plugin install AiurArtanis/texzi-origami-orca
 - **社区插件目录**：访问 [Orca 插件页面](https://orca.dev/plugins/aiurartanis/texzi-origami-orca)，或在 Orca 客户端内进入 **Settings → Plugins** 搜索 **`Texzi Origami Glass`**。
 - **Git URL 直接安装**：进入 **Settings → Plugins → Add plugin → From a Git URL…**，粘贴以下地址并安装：
   ```text
-  https://github.com/AiurArtanis/texzi-origami-orca#v1.1.0
+  https://github.com/AiurArtanis/texzi-origami-orca#v1.2.0
   ```
 
 > 💡 安装后即可在侧边栏打开 **「Texzi 外观」** 面板，或在底部状态栏直接点击 `柔光缎带 · 浅色`（随当前配色自动更新）快速切换浅色 / 深色。
@@ -81,7 +81,7 @@ orca plugin install AiurArtanis/texzi-origami-orca
 | :--- | :--- | :--- |
 | **运行沙箱** | `trusted-worker` | 符合 Orca 插件规范 v2，无原生二进制、无外部脚本 |
 | **`appearance:write`** | 切换主题 | 仅在用户点击面板、状态栏或执行命令时应用选中的 Texzi 主题 |
-| **`storage:own`** | 保存偏好 | 仅在插件私有存储内记录你选中的「配色 ID」与「浅/深模式」双键 |
+| **`storage:own`** | 保存偏好 | 仅在插件私有存储内记录你选中的「配色 ID / 浅深模式」、状态栏可见性与面板卡片折叠记忆 |
 | **网络 / 文件系统权限** | **无** | 零外联请求，不读取、不上传任何代码或对话内容 |
 
 </details>
@@ -114,7 +114,7 @@ orca plugin install AiurArtanis/texzi-origami-orca
 
 ## 🧭 「Texzi 外观」面板与命令
 
-插件内置专属侧栏面板 **「Texzi 外观」**，采用与 Texzi 一致的 **「明暗模式 × 配色风格」双键独立偏好**：无论你是按昼夜切深浅，还是按心情换色系，两者互不打架，且一键同步界面、编辑器与终端，内置防抖锁避免快速连点乱序。
+插件内置专属侧栏面板 **「Texzi 外观」**，分为 **配色**、**设置**、**设计 DNA** 三个可折叠记忆卡片块，采用与 Texzi 一致的 **「明暗模式 × 配色风格」双键独立偏好**：无论你是按昼夜切深浅，还是按心情换色系，两者互不打架，且一键同步界面、编辑器与终端，内置防抖锁避免快速连点乱序。
 
 <img src="assets/screenshots/panel-appearance.png" alt="Texzi 外观侧栏面板展示" width="100%" />
 
@@ -122,13 +122,14 @@ orca plugin install AiurArtanis/texzi-origami-orca
 
 | 命令 / 入口 | 作用 |
 | :--- | :--- |
-| **`Texzi：切换浅色 / 深色`** (`texzi.toggleMode`) | 保持当前 5 套配色不变，一键在浅色 / 深色间切换 |
+| **`Texzi：切换浅色 / 深色`** (`texzi.toggleMode`) | 保持当前 5 套配色不变，一键在浅色 / 深色间切换（若当前未使用 Texzi 配色则重新应用上次方案） |
+| **`Texzi：显示 / 隐藏状态栏配色`** (`texzi.statusBar.toggle`) | 显示或隐藏底部状态栏的「配色名 · 明暗」入口（也可在「Texzi 外观 › 设置」中切换，重启后保留记忆） |
 | **`Texzi 配色：柔光缎带`** (`texzi.palette.soft-ribbon`) | 保持当前明暗模式，直接切到「柔光缎带」并同步终端 |
 | **`Texzi 配色：靛蓝夜海`** (`texzi.palette.indigo-sea`) | 保持当前明暗模式，直接切到「靛蓝夜海」并同步终端 |
 | **`Texzi 配色：秋日暖照`** (`texzi.palette.autumn-glow`) | 保持当前明暗模式，直接切到「秋日暖照」并同步终端 |
 | **`Texzi 配色：酒红琥珀`** (`texzi.palette.burgundy-amber`) | 保持当前明暗模式，直接切到「酒红琥珀」并同步终端 |
 | **`Texzi 配色：素白微岚`** (`texzi.palette.mist-white`) | 保持当前明暗模式，直接切到「素白微岚」并同步终端 |
-| **状态栏 `配色名 · 浅色 / 深色`** | 常驻底部状态栏，实时显示当前方案，点击一键切换明暗 |
+| **状态栏 `配色名 · 浅色 / 深色`** | 底部状态栏快捷入口（默认开启，可按需隐藏）；已生效时点击切换明暗，未生效时显示中性 `Texzi` 并支持一键重新应用 |
 
 ---
 

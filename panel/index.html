@@ -39,6 +39,7 @@
 
   /* radius scale from DESIGN.md */
   --r-chip: 4px; --r-field: 7px; --r-tab: 8px; --r-paper: 10px; --r-popover: 12px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
   --ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
   --mono: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
   color-scheme: light;
@@ -77,18 +78,52 @@ button { font: inherit; color: inherit; }
 .title h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
 .title p { margin: 0; font-size: 12px; color: var(--t-muted-readable); }
 
-/* P1: opaque paper sheets */
+/* P1: opaque collapsible paper sheets */
 .sheet {
   background: var(--t-paper);
   border: 1px solid var(--t-seam);
   border-radius: var(--r-paper);
-  padding: 12px;
+  padding: 6px 12px;
 }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.label {
-  margin: 0; font-size: 12px; font-weight: 600; color: var(--t-ink-2);
-}
+.label { margin: 0; font-size: 12px; font-weight: 600; color: var(--t-ink-2); }
 .hint { font-size: 12px; color: var(--t-muted-readable); }
+
+/* Collapsible card header + body (negative horizontal margin on .fbody +
+   matching padding on .fpad keeps shadows and focus rings unclipped). */
+.fhead {
+  display: flex; align-items: center; gap: 6px;
+  width: calc(100% + 12px); margin: 0 -6px; padding: 6px 6px;
+  border: 0; background: transparent; cursor: pointer; text-align: left;
+  border-radius: 6px;
+}
+.fhead:hover { background: var(--t-pill-hover); }
+.fhead .chev {
+  width: 14px; height: 14px; flex: none; color: var(--t-muted-readable);
+  transition: transform .2s var(--ease);
+}
+.fold.closed .fhead .chev { transform: rotate(-90deg); }
+.fhead .ft { font-size: 13px; font-weight: 600; color: var(--t-ink-1); flex: none; }
+.fhead .fs {
+  margin-left: auto; min-width: 0; font-size: 12px; color: var(--t-muted-readable);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center; gap: 6px;
+}
+.fhead .fs .sumchip {
+  font-size: 11.5px; padding: 0 6px; border-radius: var(--r-chip);
+  background: var(--t-surface-recessed); color: var(--t-ink-2);
+}
+.fhead .fs .minirib {
+  width: 40px; height: 4px; border-radius: 2px; flex: none;
+  background: linear-gradient(90deg, var(--t-ribbon-start), var(--t-ribbon-middle) 48%, var(--t-ribbon-end));
+}
+.fbody {
+  display: grid; grid-template-rows: 1fr; margin: 0 -8px;
+  transition: grid-template-rows .22s var(--ease);
+}
+.fold.closed .fbody { grid-template-rows: 0fr; }
+.finner { overflow: hidden; min-height: 0; }
+.fpad { padding: 6px 8px 10px; }
 
 /* dual-key: mode is its own control, independent of palette */
 .seg {
@@ -105,6 +140,21 @@ button { font: inherit; color: inherit; }
   background: var(--t-tab-active-bg); color: var(--t-ink-1); font-weight: 600;
   box-shadow: 0 0 0 1px var(--t-seam);
 }
+
+/* Not-applied notice */
+.notice {
+  display: none; margin-top: 10px; padding: 9px 10px;
+  border-radius: var(--r-tab); background: var(--t-surface-recessed);
+}
+.notice.show { display: block; }
+.notice strong { font-size: 12.5px; display: block; }
+.notice p { margin: 2px 0 8px; font-size: 12px; color: var(--t-muted-readable); }
+.primary {
+  border: 0; cursor: pointer; padding: 4px 12px; border-radius: var(--r-field);
+  font-size: 12px; font-weight: 600;
+  background: var(--t-iris); color: var(--t-on-primary);
+}
+.primary:hover { background: var(--t-iris-hover); }
 
 .cards { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .card {
@@ -160,7 +210,7 @@ button { font: inherit; color: inherit; }
 .meta img { width: 22px; height: 22px; flex: none; border-radius: 5px; margin-top: 1px; }
 .meta .text { min-width: 0; flex: 1; }
 .name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
-.name .default {
+.name .default, .name .last {
   font-weight: 500; font-size: 11px; padding: 0 5px; border-radius: var(--r-chip);
   background: var(--t-surface-recessed); color: var(--t-ink-2);
 }
@@ -176,30 +226,102 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(120deg, var(--c-rs) 0%, var(--c-rm) 48%, var(--c-re) 100%);
 }
 
-/* DNA readout */
-.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-.sw { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.sw i { width: 18px; height: 18px; flex: none; border-radius: var(--r-chip); box-shadow: inset 0 0 0 1px var(--t-seam-strong); }
+/* Settings sheet */
+.opts { display: flex; flex-direction: column; }
+.opt { display: flex; align-items: flex-start; gap: 12px; padding: 6px 0 4px; cursor: pointer; }
+.opt + .opt { border-top: 1px solid var(--t-divider-hairline); margin-top: 6px; padding-top: 10px; }
+.opt .txt { flex: 1; min-width: 0; }
+.opt .t1 { font-size: 13px; font-weight: 600; color: var(--t-ink-1); }
+.opt .t2 { font-size: 12px; color: var(--t-muted-readable); margin-top: 2px; }
+.kbdchip {
+  display: inline-flex; align-items: center; font-size: 11.5px; padding: 0 6px;
+  border-radius: var(--r-chip); background: var(--t-surface-recessed); color: var(--t-ink-1);
+  white-space: nowrap;
+}
+.switch {
+  flex: none; margin-top: 2px; width: 34px; height: 20px; border-radius: 10px;
+  border: 0; padding: 0; cursor: pointer; position: relative;
+  background: var(--t-seam-strong); transition: background .15s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--t-tab-active-bg); box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .18s var(--ease);
+}
+.switch[aria-checked="true"] { background: var(--t-iris); }
+.switch[aria-checked="true"]::after { transform: translateX(14px); background: #FFFFFF; }
+.switch:disabled { opacity: .6; cursor: progress; }
+
+/* DNA readout + restrained hover motion */
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sw { display: flex; align-items: center; gap: 6px; min-width: 0; cursor: default; }
+.sw i {
+  position: relative; overflow: hidden;
+  width: 18px; height: 18px; flex: none; border-radius: var(--r-chip);
+  box-shadow: inset 0 0 0 1px var(--t-seam-strong);
+  transition: box-shadow .28s var(--ease);
+}
+.sw i::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px;
+  border-radius: 50%; pointer-events: none;
+  opacity: 0; transform: translate(-50%, -50%) scale(.2);
+  background: radial-gradient(circle,
+    transparent 24%,
+    rgba(255, 255, 255, .38) 46%,
+    color-mix(in srgb, var(--t-iris) 22%, rgba(18, 22, 38, .15)) 62%,
+    transparent 84%);
+}
+.sw:hover i { box-shadow: inset 0 0 0 1px var(--t-iris-border); }
+.sw:hover i::before { animation: sw-ripple 1.76s cubic-bezier(.16, .68, .28, 1) forwards; }
+@keyframes sw-ripple {
+  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(.2); }
+  28%  { opacity: .78; }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(1.85); }
+}
 .sw span { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
-.sw small { font-size: 11px; color: var(--t-muted-readable); }
-.sw code { font: 11px/1.25 var(--mono); font-variant-numeric: tabular-nums; color: var(--t-ink-2); }
+.sw small { font-size: 11px; color: var(--t-muted-readable); transition: color .22s; }
+.sw code { font: 11px/1.25 var(--mono); font-variant-numeric: tabular-nums; color: var(--t-ink-2); transition: color .22s; }
+.sw:hover small, .sw:hover code { color: var(--t-ink-1); }
+
+.ribwrap { margin-top: 12px; }
 .ribbon-bar {
-  height: 6px; border-radius: 3px; margin-top: 12px;
+  position: relative; height: 6px; border-radius: 3px; overflow: hidden;
+  transform-origin: center; transition: transform .28s var(--ease);
   background: linear-gradient(90deg, var(--t-ribbon-start) 0%, var(--t-ribbon-middle) 48%, var(--t-ribbon-end) 100%);
 }
+.ribbon-bar::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(100deg, transparent 17.5%, rgba(255, 255, 255, .46) 50%, transparent 82.5%);
+}
+.ribwrap:hover .ribbon-bar { transform: scaleY(1.34); }
+.ribwrap:hover .ribbon-bar::after { transform: translateX(100%); transition: transform 1.8s cubic-bezier(.22, .62, .32, 1); }
 .ribbon-stops { display: flex; justify-content: space-between; margin-top: 4px; font: 11px var(--mono); color: var(--t-muted-readable); }
+.ribbon-stops span { transition: color .18s, transform .18s var(--ease); }
+.ribwrap:hover .ribbon-stops span { color: var(--t-ink-1); }
+.ribwrap:hover .ribbon-stops span:nth-child(2) { transform: translateY(1px); }
 
 .layers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-.layer { text-align: center; }
-.layer i { display: block; height: 34px; border-radius: 6px; border: 1px solid var(--t-seam); }
-.layer small { display: block; margin-top: 3px; font-size: 11px; color: var(--t-muted-readable); line-height: 1.3; }
-.layer b { display: block; font: 600 11px var(--mono); color: var(--t-ink-2); }
-.l0 i { background: linear-gradient(132deg, var(--t-wash-start), var(--t-wash-mid) 55%, var(--t-wash-end)); }
+.layer { text-align: center; cursor: default; }
+.layer i {
+  display: block; height: 34px; border-radius: 6px; border: 1px solid var(--t-seam);
+  background-size: 140% 140%; background-position: 0% 0%;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-position .6s var(--ease);
+}
+.layer small { display: block; margin-top: 3px; font-size: 11px; color: var(--t-muted-readable); line-height: 1.3; transition: color .18s; }
+.layer b { display: block; font: 600 11px var(--mono); color: var(--t-ink-2); transition: color .18s; }
+.layer:hover i { transform: translateY(-2px); }
+.layer:hover b { color: var(--t-iris); }
+.layer:hover small { color: var(--t-ink-2); }
+.l0 i { background-image: linear-gradient(132deg, var(--t-wash-start), var(--t-wash-mid) 55%, var(--t-wash-end)); }
+.l0:hover i { background-position: 100% 100%; }
 .l1 i { background: var(--t-paper); }
+.l1:hover i { box-shadow: 0 2px 6px rgba(20, 22, 40, .08); }
 .l2 i { background: var(--t-tab-active-bg); box-shadow: inset 0 -2px 0 var(--t-ribbon-middle); }
+.l2:hover i { box-shadow: inset 0 -3px 0 var(--t-ribbon-middle), 0 2px 6px rgba(20, 22, 40, .08); }
 .l3 i { background: var(--t-paper); box-shadow: 0 6px 16px rgba(20, 22, 40, .14), 0 1px 3px rgba(20, 22, 40, .10); border-radius: var(--r-popover) / 9px; }
+.l3:hover i { box-shadow: 0 10px 22px rgba(20, 22, 40, .18), 0 2px 4px rgba(20, 22, 40, .12); }
 
-/* Texzi status bar */
+/* Texzi status bar (version in idle) */
 .statusbar {
   position: sticky; bottom: 0; height: 28px; flex: none; z-index: 2;
   display: flex; align-items: center; gap: 8px; padding: 0 12px;
@@ -213,12 +335,17 @@ button { font: inherit; color: inherit; }
 .statusbar[data-state="error"] .dot { background: var(--t-error-fg); opacity: 1; }
 .statusbar[data-state="error"] .msg { color: var(--t-error-fg); }
 .msg { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.msg .ver { font: 11.5px var(--mono); color: var(--t-muted-readable); }
 .pill {
   flex: none; padding: 0 8px; border-radius: 999px; line-height: 18px;
   background: var(--t-pill-active); color: var(--t-iris-hover); font-weight: 600; font-size: 11px;
 }
+.statusbar.off .pill { background: var(--t-surface-recessed); color: var(--t-ink-2); }
 @keyframes pulse { 50% { opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .statusbar[data-state="busy"] .dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  .layer:hover i, .ribwrap:hover .ribbon-bar, .ribwrap:hover .ribbon-stops span { transform: none !important; }
+}
 </style>
 </head>
 <body>
@@ -232,32 +359,70 @@ button { font: inherit; color: inherit; }
   </header>
 
   <main class="scroll">
-    <section class="sheet" aria-labelledby="h-look">
-      <div class="row">
-        <h2 class="label" id="h-mode">明暗</h2>
-        <div class="seg" role="radiogroup" aria-labelledby="h-mode" id="seg">
-          <button role="radio" data-mode="light" aria-checked="true" tabindex="0">浅色</button>
-          <button role="radio" data-mode="dark" aria-checked="false" tabindex="-1">深色</button>
+    <!-- 1. 配色 -->
+    <section class="sheet fold" data-k="look" aria-labelledby="h-look">
+      <button type="button" class="fhead" aria-expanded="true" aria-controls="fb-look">
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ft" id="h-look">配色</span>
+        <span class="fs" id="fs-look">同时切换界面、编辑器与终端</span>
+      </button>
+      <div class="fbody" id="fb-look"><div class="finner"><div class="fpad">
+        <div class="row">
+          <h2 class="label" id="h-mode">明暗</h2>
+          <div class="seg" role="radiogroup" aria-labelledby="h-mode" id="seg">
+            <button type="button" role="radio" data-mode="light" aria-checked="true" tabindex="0">浅色</button>
+            <button type="button" role="radio" data-mode="dark" aria-checked="false" tabindex="-1">深色</button>
+          </div>
         </div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <h2 class="label" id="h-look">配色</h2>
-        <span class="hint">同时切换界面、编辑器与终端</span>
-      </div>
-      <div class="cards" role="radiogroup" aria-labelledby="h-look" id="cards"></div>
+        <div class="notice" id="notice">
+          <strong id="notice-title">Orca 当前没有使用 Texzi 配色</strong>
+          <p id="notice-desc">可能在设置里换了主题，或被其他插件替换。</p>
+          <button type="button" class="primary" id="reapply">重新应用</button>
+        </div>
+        <div class="cards" role="radiogroup" aria-labelledby="h-look" id="cards"></div>
+      </div></div></div>
     </section>
 
-    <section class="sheet" aria-labelledby="h-dna">
-      <h2 class="label" id="h-dna">设计 DNA · <span id="dna-name">柔光缎带</span></h2>
-      <div class="swatches" id="swatches"></div>
-      <div class="ribbon-bar" title="z-ribbon 0% · 48% · 100%"></div>
-      <div class="ribbon-stops"><span id="rs"></span><span id="rm"></span><span id="re"></span></div>
-      <div class="layers" aria-label="材质分层">
-        <div class="layer l0"><i></i><b>P0</b><small>外框洗色</small></div>
-        <div class="layer l1"><i></i><b>P1</b><small>不透明纸面</small></div>
-        <div class="layer l2"><i></i><b>P2</b><small>抬起标签</small></div>
-        <div class="layer l3"><i></i><b>P3</b><small>浮层</small></div>
-      </div>
+    <!-- 2. 设置 -->
+    <section class="sheet fold" data-k="settings" aria-labelledby="h-settings">
+      <button type="button" class="fhead" aria-expanded="true" aria-controls="fb-settings">
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ft" id="h-settings">设置</span>
+        <span class="fs" id="fs-settings"></span>
+      </button>
+      <div class="fbody" id="fb-settings"><div class="finner"><div class="fpad" style="padding-top:2px">
+        <div class="opts">
+          <div class="opt" id="opt-status">
+            <div class="txt">
+              <div class="t1" id="opt-t1">在状态栏显示当前配色</div>
+              <div class="t2" id="opt-t2"></div>
+            </div>
+            <button type="button" class="switch" id="sw" role="switch" aria-checked="true" aria-labelledby="opt-t1"></button>
+          </div>
+        </div>
+      </div></div></div>
+    </section>
+
+    <!-- 3. 设计 DNA -->
+    <section class="sheet fold" data-k="dna" aria-labelledby="h-dna">
+      <button type="button" class="fhead" aria-expanded="true" aria-controls="fb-dna">
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ft" id="h-dna">设计 DNA</span>
+        <span class="fs" id="fs-dna"></span>
+      </button>
+      <div class="fbody" id="fb-dna"><div class="finner"><div class="fpad">
+        <div class="swatches" id="swatches"></div>
+        <div class="ribwrap" title="z-ribbon 0% · 48% · 100%">
+          <div class="ribbon-bar"></div>
+          <div class="ribbon-stops"><span id="rs"></span><span id="rm"></span><span id="re"></span></div>
+        </div>
+        <div class="layers" aria-label="材质分层">
+          <div class="layer l0"><i></i><b>P0</b><small>外框洗色</small></div>
+          <div class="layer l1"><i></i><b>P1</b><small>不透明纸面</small></div>
+          <div class="layer l2"><i></i><b>P2</b><small>抬起标签</small></div>
+          <div class="layer l3"><i></i><b>P3</b><small>浮层</small></div>
+        </div>
+      </div></div></div>
     </section>
   </main>
 
@@ -283,21 +448,90 @@ button { font: inherit; color: inherit; }
   const $ = (id) => document.getElementById(id)
   const root = document.documentElement
 
-  let S = null        // { palette, name, mode, appliedAt, palettes }
+  let S = null        // { palette, name, mode, appliedAt, applied, statusBarVisible, collapsed, version, palettes }
+  let collapsed = {}  // { look?: boolean, settings?: boolean, dna?: boolean }
   let busy = false
   let queued = null   // the latest choice made while an apply was running
   let dismiss = 0
 
   const pal = (id) => S.palettes.find((p) => p.id === id) ?? S.palettes[0]
+  const look = () => `${pal(S.palette).name} · ${MODE_LABEL[S.mode]}`
   const shortTag = (s) => (s || '').replace(/（[^）]*）/g, '').trim()
-  const hhmmss = (t) => new Date(t).toLocaleTimeString('zh-CN', { hour12: false })
 
   function status(state, text) {
     clearTimeout(dismiss)
     $('status').dataset.state = state
-    $('msg').textContent = text
-    // Texzi: the saved notice clears itself after 10 s
-    if (state === 'applied') dismiss = setTimeout(() => status('idle', '就绪'), 10000)
+    if (state === 'idle' && S?.version) {
+      const span = document.createElement('span')
+      span.className = 'ver'
+      span.textContent = `Origami Glass v${S.version}`
+      $('msg').replaceChildren(span)
+    } else {
+      $('msg').textContent = text ?? ''
+    }
+    if (state === 'applied') dismiss = setTimeout(() => status('idle'), 5000)
+  }
+
+  function renderFolds() {
+    for (const sec of document.querySelectorAll('.fold')) {
+      const k = sec.dataset.k
+      const closed = Boolean(collapsed[k])
+      sec.classList.toggle('closed', closed)
+      sec.querySelector('.fhead').setAttribute('aria-expanded', String(!closed))
+      sec.querySelector('.fbody').inert = closed
+    }
+    if (!S) return
+    const fsLook = $('fs-look')
+    if (collapsed.look) {
+      const chip = document.createElement('span')
+      chip.className = 'sumchip'
+      chip.textContent = S.applied ? look() : '未生效'
+      fsLook.replaceChildren(chip)
+    } else {
+      fsLook.textContent = '同时切换界面、编辑器与终端'
+    }
+
+    const fsSet = $('fs-settings')
+    if (collapsed.settings) {
+      const lbl = document.createElement('span')
+      lbl.textContent = '状态栏配色'
+      const chip = document.createElement('span')
+      chip.className = 'sumchip'
+      chip.textContent = S.statusBarVisible ? '显示' : '隐藏'
+      fsSet.replaceChildren(lbl, chip)
+    } else {
+      fsSet.replaceChildren()
+    }
+
+    const fsDna = $('fs-dna')
+    if (collapsed.dna) {
+      const rib = document.createElement('span')
+      rib.className = 'minirib'
+      const lbl = document.createElement('span')
+      lbl.textContent = look()
+      fsDna.replaceChildren(rib, lbl)
+    } else {
+      fsDna.textContent = look()
+    }
+  }
+
+  function renderSettings() {
+    const on = S.statusBarVisible !== false
+    $('sw').setAttribute('aria-checked', String(on))
+    const desc = $('opt-t2')
+    if (on) {
+      const statusText = S.applied ? look() : 'Texzi'
+      const chip = document.createElement('span')
+      chip.className = 'kbdchip'
+      chip.textContent = `◇ ${statusText}`
+      desc.replaceChildren(
+        document.createTextNode('显示为 '),
+        chip,
+        document.createTextNode(`，点击可${S.applied ? '切换浅色 / 深色' : '重新应用配色'}。`)
+      )
+    } else {
+      desc.textContent = '已隐藏。明暗与配色仍可在上方切换；也可用命令「Texzi：显示 / 隐藏状态栏配色」重新打开。'
+    }
   }
 
   function paint() {
@@ -306,15 +540,35 @@ button { font: inherit; color: inherit; }
     root.dataset.mode = S.mode
     root.classList.toggle('dark', S.mode === 'dark')
     $('emblem').src = `icons/${p.id}.png`
-    $('dna-name').textContent = `${p.name} · ${MODE_LABEL[S.mode]}`
-    $('pill').textContent = `${p.name} · ${MODE_LABEL[S.mode]}`
-    $('rs').textContent = t['ribbon-start']; $('rm').textContent = t['ribbon-middle']; $('re').textContent = t['ribbon-end']
+    $('status').classList.toggle('off', !S.applied)
+    $('pill').textContent = S.applied ? look() : '未生效'
+    $('rs').textContent = t['ribbon-start']
+    $('rm').textContent = t['ribbon-middle']
+    $('re').textContent = t['ribbon-end']
+
     for (const b of $('seg').children) {
-      const on = b.dataset.mode === S.mode
-      b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1
+      const on = S.applied && b.dataset.mode === S.mode
+      b.setAttribute('aria-checked', String(on))
+      b.tabIndex = b.dataset.mode === S.mode ? 0 : -1
     }
+
+    $('notice').classList.toggle('show', !S.applied)
+    if (!S.applied) {
+      if (S.appliedAt) {
+        $('notice-title').textContent = 'Orca 当前没有使用 Texzi 配色'
+        $('notice-desc').textContent = '可能在设置里换了主题，或被其他插件替换。'
+        $('reapply').textContent = `重新应用 ${look()}`
+      } else {
+        $('notice-title').textContent = '尚未应用 Texzi 配色'
+        $('notice-desc').textContent = '选择下方任意配色，同步切换界面、编辑器与终端。'
+        $('reapply').textContent = `应用 ${look()}`
+      }
+    }
+
+    renderSettings()
     renderSwatches(t)
     renderCards()
+    renderFolds()
   }
 
   function renderSwatches(t) {
@@ -333,10 +587,12 @@ button { font: inherit; color: inherit; }
     const focused = document.activeElement?.dataset?.id
     host.replaceChildren(...S.palettes.map((p) => {
       const t = p[S.mode]
-      const on = p.id === S.palette
+      const on = S.applied && p.id === S.palette
       const b = document.createElement('button')
+      b.type = 'button'
       b.className = 'card'; b.dataset.id = p.id
-      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on))
+      b.tabIndex = p.id === S.palette ? 0 : -1
       const vars = {
         ws: t['wash-start'], wm: t['wash-mid'], we: t['wash-end'], paper: t.paper, tab: t['tab-active-bg'],
         ink: t['ink-1'], h1: t['syn-h1'], iris: t.iris, rs: t['ribbon-start'], rm: t['ribbon-middle'], re: t['ribbon-end'],
@@ -359,10 +615,12 @@ button { font: inherit; color: inherit; }
         <span class="zr" aria-hidden="true"></span>`
       b.querySelector('img').src = `icons/${p.id}.png`
       b.querySelector('.n').textContent = p.name
-      if (p.isDefault) {
-        const d = document.createElement('span'); d.className = 'default'; d.textContent = '默认'
+      const addChip = (cls, txt) => {
+        const d = document.createElement('span'); d.className = cls; d.textContent = txt
         b.querySelector('.name').insertBefore(d, b.querySelector('.check'))
       }
+      if (p.isDefault) addChip('default', '默认')
+      if (!S.applied && S.appliedAt && p.id === S.palette) addChip('last', '上次')
       b.querySelector('.tag').textContent = shortTag(p.tagline)
       b.setAttribute('aria-label', `${p.name}，${shortTag(p.tagline)}`)
       b.addEventListener('click', () => apply(p.id, S.mode))
@@ -374,12 +632,11 @@ button { font: inherit; color: inherit; }
   async function apply(palette, mode) {
     if (!S) return
     if (busy) {
-      // rapid clicks: remember only the last one, apply it when this finishes
       queued = { palette, mode }
       status('busy', `稍后应用 ${pal(palette).name} · ${MODE_LABEL[mode]}…`)
       return
     }
-    if (palette === S.palette && mode === S.mode && S.appliedAt) {
+    if (S.applied && palette === S.palette && mode === S.mode) {
       status('applied', `已是当前外观：${pal(palette).name} · ${MODE_LABEL[mode]}`)
       return
     }
@@ -404,10 +661,62 @@ button { font: inherit; color: inherit; }
 
   function onApplied(r) {
     if (!r || r.superseded) return
-    S = { ...S, palette: r.palette, name: r.name, mode: r.mode, appliedAt: r.appliedAt }
+    S = {
+      ...S,
+      palette: r.palette,
+      name: r.name,
+      mode: r.mode,
+      appliedAt: r.appliedAt,
+      applied: true,
+      statusBarVisible: r.statusBarVisible ?? S.statusBarVisible,
+      version: r.version ?? S.version,
+    }
     paint()
-    status('applied', `最近已应用：${hhmmss(r.appliedAt)}`)
+    status('applied', `已应用 ${look()}`)
   }
+
+  async function toggleStatusBar() {
+    if (!S || $('sw').disabled) return
+    const next = !S.statusBarVisible
+    $('sw').disabled = true
+    try {
+      const r = await orca.plugin.request('texzi.statusBar.set', { visible: next }, { timeoutMs: 10000 })
+      S = { ...S, statusBarVisible: r.statusBarVisible, applied: r.applied ?? S.applied }
+      renderSettings()
+      renderFolds()
+    } catch (err) {
+      status('error', `设置失败：${err?.code || err?.message || err}`)
+    } finally {
+      $('sw').disabled = false
+    }
+  }
+
+  async function saveCollapsed() {
+    const payload = { look: Boolean(collapsed.look), settings: Boolean(collapsed.settings), dna: Boolean(collapsed.dna) }
+    try {
+      await orca.plugin.request('texzi.panel.setCollapsed', payload, { timeoutMs: 5000 })
+    } catch {
+      // keep in-memory state if the worker is transiently unavailable
+    }
+  }
+
+  // Collapsible card headers
+  for (const sec of document.querySelectorAll('.fold')) {
+    sec.querySelector('.fhead').addEventListener('click', () => {
+      const k = sec.dataset.k
+      collapsed[k] = !collapsed[k]
+      renderFolds()
+      void saveCollapsed()
+    })
+  }
+
+  // Settings row click (supports clicking label or switch directly)
+  $('opt-status').addEventListener('click', (e) => {
+    if (e.target.closest('#sw')) return
+    void toggleStatusBar()
+  })
+  $('sw').addEventListener('click', () => void toggleStatusBar())
+  $('reapply').addEventListener('click', () => { if (S) void apply(S.palette, S.mode) })
 
   // roving focus: arrows move, Enter / Space apply (applying is a whole-app repaint)
   $('cards').addEventListener('keydown', (e) => {
@@ -423,23 +732,52 @@ button { font: inherit; color: inherit; }
   })
   $('seg').addEventListener('click', (e) => {
     const m = e.target.closest('button')?.dataset.mode
-    if (m && S) apply(S.palette, m)
+    if (m && S) void apply(S.palette, m)
   })
   $('seg').addEventListener('keydown', (e) => {
     if (!S || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return
     e.preventDefault()
     const m = S.mode === 'light' ? 'dark' : 'light'
-    apply(S.palette, m)
+    void apply(S.palette, m)
     $('seg').querySelector(`[data-mode="${m}"]`).focus()
   })
 
-  // commands and the status bar item apply through the worker too
+  // Worker push events
   orca.plugin.on('texzi.applied', (r) => { if (S && !busy) onApplied(r) })
+  orca.plugin.on('texzi.statusBar', (r) => {
+    if (!S || !r) return
+    S = { ...S, statusBarVisible: r.statusBarVisible, applied: r.applied ?? S.applied }
+    renderSettings()
+    renderFolds()
+  })
+  orca.plugin.on('texzi.collapsed', (next) => {
+    if (!next || typeof next !== 'object') return
+    collapsed = { ...next }
+    renderFolds()
+  })
+  orca.plugin.on('texzi.sync', (r) => {
+    if (!S || busy || !r) return
+    S = { ...S, applied: r.applied, statusBarVisible: r.statusBarVisible ?? S.statusBarVisible }
+    paint()
+  })
+
+  // Detect external theme changes in Orca Settings immediately while panel is open
+  orca.on('theme', () => {
+    if (!S || busy) return
+    orca.plugin.request('texzi.state').then((s) => {
+      if (!s || busy) return
+      if (s.applied !== S.applied || s.statusBarVisible !== S.statusBarVisible) {
+        S = { ...S, applied: s.applied, statusBarVisible: s.statusBarVisible }
+        paint()
+      }
+    }, () => {})
+  })
 
   orca.plugin.request('texzi.state').then((s) => {
     S = s
+    collapsed = s.collapsed && typeof s.collapsed === 'object' ? { ...s.collapsed } : {}
     paint()
-    status('idle', s.appliedAt ? `上次应用：${new Date(s.appliedAt).toLocaleString('zh-CN', { hour12: false })}` : '选择一套配色，整个 Orca 随之切换')
+    status('idle')
   }, (err) => status('error', `无法连接插件进程：${err?.code || err?.message || err}`))
 })()
 </script>
