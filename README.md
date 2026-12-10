@@ -31,6 +31,7 @@
   <a href="#-5-套配色--浅--深全景">配色图鉴</a> ·
   <a href="#-texzi-外观面板与命令">外观面板</a> ·
   <a href="#-文件类型徽章与材质分层">文件徽章 & DNA</a> ·
+  <a href="#-路线图折纸玻璃完整形态">路线图</a> ·
   <a href="#-推荐搭配配置">推荐配置</a> ·
   <a href="#-开源规则接受-issue不接受-pr">开源规则</a>
 </p>
@@ -148,6 +149,24 @@ Orca 主题体系以单色 Token 为主，本插件没有生硬地堆砌杂色�
 2. **P1 不透明纸面主角**：编辑器、终端与对话区保持纯色纸面，高密度代码和长对话阅读更护眼。
 3. **P2 抬起标签与 `z-ribbon` 彩条**：激活标签页始终呈现纯白 / 亮纸质感，配以对应色系顶部焦点彩条。
 4. **P3 浮层与全量对比度验证**：全量 10 套主题自动通过 WCAG 2.1 ≥ 4.5:1 及 Orca 渲染守卫校验，完整数据见 [`design/contrast-report.md`](./design/contrast-report.md)。
+
+---
+
+## 🗺️ 路线图：折纸玻璃完整形态
+
+目前 Orca 应用主题规范仅支持**不透明纯色 Token**（不接受 CSS 渐变与外框透明通道），因此当前版本（`v1.2.0`）只能通过对 Texzi 132° 洗色渐变做**分段单点纯色采样**来近似还原左栏、顶栏与右栏，无法完整呈现原生 Texzi 的连续玻璃外框。
+
+下图是**设定中 Texzi Origami Glass 迁移到 Orca 后本该呈现的完整形态**：
+
+<img src="assets/screenshots/roadmap-origami-vision.png" alt="Texzi Origami Glass for Orca 路线图目标视觉：连续 132° 半透明玻璃外框与不透明纸面" width="100%" />
+
+- **上游追踪 Issue**：已向 Orca 官方提交 Feature Request — **[stablyai/orca#63199 — Support linear gradients and alpha channels for outer chrome tokens in app themes](https://github.com/stablyai/orca/issues/63199)**。
+- **待框架支持后的升级计划**：
+  - [ ] **P0 连续 132° 洗色外框 + 透明通道**：去除左栏 / 顶栏 / 右栏 / 状态栏之间的平色接缝，让整窗外框呈现一条连续 132° 折纸玻璃渐变，并叠加透明通道透出 Windows Mica / Acrylic 与 macOS Vibrancy 系统材质（同时坚守 P1 编辑器、对话区与终端 100% 不透明纸面）。
+  - [ ] **P2 活动标签 3px 渐变 `z-ribbon`**：将活动标签页焦点条从单色升级为与各配色徽标对应的三段式 120° 渐变彩带。
+  - [ ] **P3 半透明磨砂浮层**：命令面板、菜单与悬停浮层升级为局部磨砂玻璃，并在关闭系统透明或开启高对比度模式时确定性回退纯色、保持全量 WCAG ≥ 4.5:1。
+
+> 待 Orca 框架开放上述外框能力后，本插件 5 套配色 × 浅 / 深共 10 套主题将第一时间同步完善至完整形态。
 
 ---
 
