@@ -2,6 +2,8 @@
 // persists `appearance.palette` and `appearance.theme` separately (DNA D2).
 // It publishes the bundled theme + terminal JSON through `appearance.apply`
 // so one press switches Orca's app, editor and terminal colors together.
+//
+// Fully event-driven: zero background timers or polling when idle.
 
 import { readFile } from 'node:fs/promises'
 
@@ -22,7 +24,7 @@ async function loadCatalog() {
 async function loadVersion() {
   if (!pluginVersion) {
     const manifest = JSON.parse(await readFile(new URL('orca-plugin.json', ROOT), 'utf8'))
-    pluginVersion = manifest.version || '1.2.0'
+    pluginVersion = manifest.version || '1.2.1'
   }
   return pluginVersion
 }
@@ -35,62 +37,38 @@ async function readArtifact(dir, palette, mode) {
 export default function activate(orca) {
   const call = (method, params) => orca.host.call(method, params)
 
-  async function readRevision() {
-    try {
-      const res = await call('appearance.read')
-      return res?.revision ?? null
-    } catch {
-      return null
-    }
-  }
-
   async function state() {
-    const [cat, version, palette, mode, appliedAt, appliedRevision, rawVisible, rawCollapsed, currentRevision] =
-      await Promise.all([
-        loadCatalog(),
-        loadVersion(),
-        orca.storage.get('palette'),
-        orca.storage.get('mode'),
-        orca.storage.get('appliedAt'),
-        orca.storage.get('appliedRevision'),
-        orca.storage.get('statusBarVisible'),
-        orca.storage.get('panel.collapsed'),
-        readRevision(),
-      ])
+    const [cat, version, palette, mode, appliedAt, rawVisible, rawCollapsed] = await Promise.all([
+      loadCatalog(),
+      loadVersion(),
+      orca.storage.get('palette'),
+      orca.storage.get('mode'),
+      orca.storage.get('appliedAt'),
+      orca.storage.get('statusBarVisible'),
+      orca.storage.get('panel.collapsed'),
+    ])
     const p = cat.palettes.find((x) => x.id === (palette ?? cat.default)) ?? cat.palettes[0]
     const m = MODES.includes(mode) ? mode : 'light'
     const statusBarVisible = rawVisible !== false
     const collapsed = rawCollapsed && typeof rawCollapsed === 'object' ? rawCollapsed : {}
-
-    let applied = false
-    if (appliedRevision && currentRevision) applied = appliedRevision === currentRevision
-    else if (appliedAt && !appliedRevision) applied = true // upgrade from <=1.1.0 before revision tracking
 
     return {
       palette: p.id,
       name: p.name,
       mode: m,
       appliedAt: appliedAt ?? null,
-      applied,
       statusBarVisible,
       collapsed,
       version,
     }
   }
 
-  let lastApplied = null
-
   async function paintStatus(s) {
-    lastApplied = s.applied
     try {
-      const text = s.applied ? `${s.name} · ${MODE_LABEL[s.mode]}` : 'Texzi'
-      const tooltip = s.applied
-        ? `Texzi 折纸玻璃：${s.name} · ${MODE_LABEL[s.mode]}（点击切换浅色 / 深色）`
-        : `Orca 当前未使用 Texzi 配色（点击应用 ${s.name} · ${MODE_LABEL[s.mode]}）`
       await call('statusBar.update', {
         id: 'palette',
-        text,
-        tooltip,
+        text: `${s.name} · ${MODE_LABEL[s.mode]}`,
+        tooltip: `Texzi 折纸玻璃：${s.name} · ${MODE_LABEL[s.mode]}（点击切换浅色 / 深色）`,
         visible: s.statusBarVisible,
       })
     } catch (err) {
@@ -103,7 +81,7 @@ export default function activate(orca) {
     await orca.storage.set('statusBarVisible', next)
     const s = await state()
     await paintStatus(s)
-    orca.panels.post('texzi.statusBar', { statusBarVisible: s.statusBarVisible, applied: s.applied })
+    orca.panels.post('texzi.statusBar', { statusBarVisible: s.statusBarVisible })
     orca.log(`statusBar visibility -> ${s.statusBarVisible}`)
     return s
   }
@@ -130,10 +108,11 @@ export default function activate(orca) {
     const result = await call('appearance.apply', { expectedRevision: revision, app, terminal })
 
     const appliedAt = Date.now()
-    await orca.storage.set('palette', p.id)
-    await orca.storage.set('mode', mode)
-    await orca.storage.set('appliedAt', appliedAt)
-    if (result?.revision) await orca.storage.set('appliedRevision', result.revision)
+    await Promise.all([
+      orca.storage.set('palette', p.id),
+      orca.storage.set('mode', mode),
+      orca.storage.set('appliedAt', appliedAt),
+    ])
 
     const [rawVisible, version] = await Promise.all([orca.storage.get('statusBarVisible'), loadVersion()])
     const s = {
@@ -141,7 +120,6 @@ export default function activate(orca) {
       name: p.name,
       mode,
       appliedAt,
-      applied: true,
       statusBarVisible: rawVisible !== false,
       version,
       themeId: result.themeId,
@@ -156,7 +134,6 @@ export default function activate(orca) {
   // instead of fetching files from its frame.
   orca.panels.handle('texzi.state', async () => {
     const [s, cat] = await Promise.all([state(), loadCatalog()])
-    if (lastApplied !== null && s.applied !== lastApplied) void paintStatus(s)
     return { ...s, palettes: cat.palettes }
   })
   orca.panels.handle('texzi.apply', (input) => apply(input?.palette, input?.mode))
@@ -174,7 +151,7 @@ export default function activate(orca) {
 
   orca.commands.register('texzi.toggleMode', async () => {
     const s = await state()
-    const nextMode = s.applied ? (s.mode === 'light' ? 'dark' : 'light') : s.mode
+    const nextMode = s.mode === 'light' ? 'dark' : 'light'
     const next = await apply(s.palette, nextMode)
     return `Texzi：${next.name} · ${MODE_LABEL[next.mode]}`
   })
@@ -194,18 +171,4 @@ export default function activate(orca) {
   }
 
   state().then(paintStatus, (err) => orca.log(`state failed: ${err}`))
-
-  // Periodically check whether another theme replaced Texzi outside the plugin.
-  const timer = setInterval(async () => {
-    try {
-      const s = await state()
-      if (lastApplied !== null && s.applied !== lastApplied) {
-        await paintStatus(s)
-        orca.panels.post('texzi.sync', s)
-      }
-    } catch {
-      // ignore transient poll failures
-    }
-  }, 60_000)
-  timer.unref?.()
 }

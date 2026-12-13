@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "texzi-origami-orca",
   "name": "Texzi Origami Glass",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "把 Texzi「折纸玻璃」设计 DNA 带进 Orca：「Texzi 外观」面板一键切换 5 套配色 × 浅/深（界面、编辑器、终端同步），不透明纸面、132° 外框洗色取样、z-ribbon 活动标签、文件类型徽章与无斜体 CJK 语法色。",
   "author": {
     "name": "AiurArtanis",
