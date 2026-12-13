@@ -2,11 +2,15 @@
 
 <img src="assets/icon.png" alt="Texzi Origami Glass Icon" width="88" height="88" />
 
-<h1>Texzi Origami Glass · Orca 折纸玻璃主题套件</h1>
+<h1>Texzi Origami Glass for Orca</h1>
 
 <p>
-  <strong>将 <a href="https://github.com/AiurArtanis/texzi">Texzi</a> 的「折纸玻璃 · Origami Glass」视觉系统原生带入 <a href="https://orca.dev">Orca</a></strong><br/>
-  5 套主题色系 × 浅 / 深 10 套全量界面与终端配色 · 50+ 文件微芯片徽章 · 一键同步外观面板
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
+<p>
+  <strong>Bringing <a href="https://github.com/AiurArtanis/texzi">Texzi</a>'s "Origami Glass" design system natively to <a href="https://orca.dev">Orca</a></strong><br/>
+  5 Signature Palettes × Light / Dark (10 App &amp; Terminal Themes) · 50+ File Micro-Chip Icons · One-Click Appearance Panel
 </p>
 
 <p>
@@ -27,193 +31,193 @@
 </p>
 
 <p>
-  <a href="#-快速安装">快速安装</a> ·
-  <a href="#-5-套配色--浅--深全景">配色图鉴</a> ·
-  <a href="#-texzi-外观面板与命令">外观面板</a> ·
-  <a href="#-文件类型徽章与材质分层">文件徽章 & DNA</a> ·
-  <a href="#-路线图折纸玻璃完整形态">路线图</a> ·
-  <a href="#-推荐搭配配置">推荐配置</a> ·
-  <a href="#-开源规则接受-issue不接受-pr">开源规则</a>
+  <a href="#-quick-install">Quick Install</a> ·
+  <a href="#-5-palettes--light--dark-gallery">Palettes</a> ·
+  <a href="#-appearance-panel--commands">Appearance Panel</a> ·
+  <a href="#-file-type-chips--material-hierarchy">File Chips &amp; DNA</a> ·
+  <a href="#-roadmap-full-origami-glass-vision">Roadmap</a> ·
+  <a href="#-recommended-settings">Recommended Settings</a> ·
+  <a href="#-open-source-policy-issues-only">Open Source Policy</a>
 </p>
 
 <br/>
 
-<img src="assets/cover.png" alt="Texzi Origami Glass 主题展示图" width="100%" />
+<img src="assets/cover.png" alt="Texzi Origami Glass Themes Showcase" width="100%" />
 
 </div>
 
 ---
 
-## ✨ 设计亮点
+## ✨ Design Highlights
 
-| 维度 | 说明 |
+| Pillar | Details |
 | :--- | :--- |
-| **折纸玻璃 P0–P3 材质体系** | 沿 **132° 对角渐变** 把 `P0` 外框洗色自然落到左栏、顶栏与右栏，同时保持 `P1` 编辑器 / 对话 / 终端为纯净不透明纸面，阅读长文零噪点。 |
-| **10 套应用 + 10 套终端全链路** | 5 套独立色系 × 浅 / 深双模式；每次切换自动同步应用界面、Monaco 代码语法、Diff 行内/侧槽、Git 状态徽标与完整 ANSI 16 色终端。 |
-| **零斜体 CJK 语法与对比度兜底** | 全部语法 token 禁用中文易发虚的 `italic`；经全量 **WCAG 2.1 ≥ 4.5:1** 与 **Orca 渲染对比度守卫** 自动审计，0 条丢弃、0 条不合格。 |
-| **极简权限 · 零网络请求** | 仅声明 `appearance:write` 与 `storage:own` 两项最小权限；不访问网络、不读写工作区文件、不含任何遥测脚本。 |
+| **Origami Glass P0–P3 Material Hierarchy** | Samples Texzi's **132° diagonal wash** across the left sidebar, top tab bar, and right sidebar (`P0`), while keeping editors, agent chats, and terminals on 100% opaque, noise-free paper (`P1`). |
+| **10 App + 10 Terminal Full-Stack Themes** | 5 independent palettes × Light / Dark modes; every switch synchronizes the app shell, Monaco syntax highlighting, inline/gutter diffs, Git status badges, and full ANSI 16-color terminals together. |
+| **Zero-Italic CJK Syntax & Contrast Guard** | Disables italic font styles across all syntax tokens to keep CJK text crisp; audited automatically against **WCAG 2.1 ≥ 4.5:1** and **Orca's renderer contrast guard** with 0 drops and 0 failures. |
+| **Minimal Permissions · Zero Idle Polling** | Requests only `appearance:write` and `storage:own`; strictly event-driven (zero background timers), zero network requests, no workspace file access, and no telemetry. |
 
 ---
 
-## 🚀 快速安装
+## 🚀 Quick Install
 
-### 方式一：Orca CLI 一行安装（推荐）
+### Option 1: Orca CLI (Recommended)
 
 ```bash
 orca plugin install AiurArtanis/texzi-origami-orca
 ```
 
-> 首次安装带 `trusted-worker` 的插件时，CLI 会展示权限明细并给出带 `--approve` 指纹的确认命令，核对无误后复跑即可完成安装。
+> On first install of a `trusted-worker` plugin, the CLI displays its permission summary and prints a confirmation command with an `--approve` fingerprint. Re-run it after reviewing to finish installation.
 
-### 方式二：在 Orca 客户端中安装
+### Option 2: Inside the Orca Desktop App
 
-- **社区插件目录**：访问 [Orca 插件页面](https://orca.dev/plugins/aiurartanis/texzi-origami-orca)，或在 Orca 客户端内进入 **Settings → Plugins** 搜索 **`Texzi Origami Glass`**。
-- **Git URL 直接安装**：进入 **Settings → Plugins → Add plugin → From a Git URL…**，粘贴以下地址并安装：
+- **Community Plugin Marketplace**: Visit the [Orca Plugin Page](https://orca.dev/plugins/aiurartanis/texzi-origami-orca), or open **Settings → Plugins** inside Orca and search for **`Texzi Origami Glass`**.
+- **Install from Git URL**: Open **Settings → Plugins → Add plugin → From a Git URL…** and paste:
   ```text
-  https://github.com/AiurArtanis/texzi-origami-orca#v1.2.0
+  https://github.com/AiurArtanis/texzi-origami-orca#v1.2.1
   ```
 
-> 💡 安装后即可在侧边栏打开 **「Texzi 外观」** 面板，或在底部状态栏直接点击 `柔光缎带 · 浅色`（随当前配色自动更新）快速切换浅色 / 深色。
+> 💡 Once installed, open the **「Texzi 外观」 (Texzi Appearance)** sidebar panel, or click the bottom status bar pill (`Palette · Light / Dark`) to toggle between Light and Dark modes instantly.
 
 <details>
-<summary>🔒 <strong>查看插件权限与运行模型（完全透明）</strong></summary>
+<summary>🔒 <strong>Permissions &amp; Execution Model (Full Transparency)</strong></summary>
 
-| 项 | 值 | 说明 |
+| Item | Value | Purpose |
 | :--- | :--- | :--- |
-| **运行沙箱** | `trusted-worker` | 符合 Orca 插件规范 v2，无原生二进制、无外部脚本 |
-| **`appearance:write`** | 切换主题 | 仅在用户点击面板、状态栏或执行命令时应用选中的 Texzi 主题 |
-| **`storage:own`** | 保存偏好 | 仅在插件私有存储内记录你选中的「配色 ID / 浅深模式」、状态栏可见性与面板卡片折叠记忆 |
-| **网络 / 文件系统权限** | **无** | 零外联请求，不读取、不上传任何代码或对话内容 |
+| **Execution Mode** | `trusted-worker` | Orca Plugin Manifest v2 compliant; no native binaries, no external scripts, no background polling |
+| **`appearance:write`** | Theme switching | Publishes the selected Texzi app + terminal theme only when triggered via the panel, status bar, or commands |
+| **`storage:own`** | Preference storage | Persists your dual-key palette/mode choice, status bar visibility toggle, and panel collapse state in private plugin storage |
+| **Network / Filesystem** | **None** | Zero outbound network calls; never reads or uploads workspace code or conversations |
 
 </details>
 
 ---
 
-## 🎨 5 套配色 × 浅 / 深全景
+## 🎨 5 Palettes × Light / Dark Gallery
 
-每套配色均源自 [Texzi](https://github.com/AiurArtanis/texzi) 原生设计色盘，独立提供专属 **Z 折纸徽标**、**主强调色（Iris）**、**不透明纸面（Paper）** 与 **顶部/侧栏彩条（z-ribbon）**：
+Every palette is derived directly from [Texzi](https://github.com/AiurArtanis/texzi)'s native token catalog, shipping with its own **Origami Z Emblem**, **Iris Accent**, **Opaque Paper**, and **Active-Tab `z-ribbon`**:
 
-| 徽标 | 配色名称 | ID | 风格气质 | 浅色纸面 / 主色 | 深色纸面 / 主色 |
+| Emblem | Palette | ID | Character | Light Paper / Accent | Dark Paper / Accent |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| <img src="panel/icons/soft-ribbon.png" width="24" height="24" alt="柔光缎带" /> | **柔光缎带** | `soft-ribbon` | 柔粉 × 薰衣草紫，明朗通透（默认） | `#FCFCFE` · `#5B50E6` | `#16161C` · `#8B7AFF` |
-| <img src="panel/icons/indigo-sea.png" width="24" height="24" alt="靛蓝夜海" /> | **靛蓝夜海** | `indigo-sea` | 深海靛蓝 × 冰青微光，沉静专注 | `#F9FBFE` · `#2552B8` | `#0E1524` · `#5893FF` |
-| <img src="panel/icons/autumn-glow.png" width="24" height="24" alt="秋日暖照" /> | **秋日暖照** | `autumn-glow` | 暖杏纸面 × 苍翠苔绿，温润耐看 | `#FCFBF7` · `#356B52` | `#181611` · `#72B495` |
-| <img src="panel/icons/burgundy-amber.png" width="24" height="24" alt="酒红琥珀" /> | **酒红琥珀** | `burgundy-amber` | 绛红 × 琥珀暖金，饱满醇厚 | `#FDFBFA` · `#8F1D48` | `#1B1316` · `#E85A84` |
-| <img src="panel/icons/mist-white.png" width="24" height="24" alt="素白微岚" /> | **素白微岚** | `mist-white` | 极简纯白 × 石板灰蓝，极致降噪 | `#FFFFFF` · `#394B61` | `#13161B` · `#8DA2BC` |
+| <img src="panel/icons/soft-ribbon.png" width="24" height="24" alt="Soft Ribbon" /> | **Soft Ribbon** · 柔光缎带 | `soft-ribbon` | Soft blush &amp; lavender, bright and airy (default) | `#FCFCFE` · `#5B50E6` | `#16161C` · `#8B7AFF` |
+| <img src="panel/icons/indigo-sea.png" width="24" height="24" alt="Indigo Sea" /> | **Indigo Sea** · 靛蓝夜海 | `indigo-sea` | Deep indigo &amp; glacial cyan, calm and focused | `#F9FBFE` · `#2552B8` | `#0E1524` · `#5893FF` |
+| <img src="panel/icons/autumn-glow.png" width="24" height="24" alt="Autumn Glow" /> | **Autumn Glow** · 秋日暖照 | `autumn-glow` | Warm cream paper &amp; moss green, gentle on eyes | `#FCFBF7` · `#356B52` | `#181611` · `#72B495` |
+| <img src="panel/icons/burgundy-amber.png" width="24" height="24" alt="Burgundy Amber" /> | **Burgundy Amber** · 酒红琥珀 | `burgundy-amber` | Rich burgundy &amp; warm honey gold | `#FDFBFA` · `#8F1D48` | `#1B1316` · `#E85A84` |
+| <img src="panel/icons/mist-white.png" width="24" height="24" alt="Mist White" /> | **Mist White** · 素白微岚 | `mist-white` | Pure pearl white &amp; slate blue-grey, ultra-minimal | `#FFFFFF` · `#394B61` | `#13161B` · `#8DA2BC` |
 
-### ☀️ 浅色系列 · Light Collection
+### ☀️ Light Collection
 
-> 所有展示色值均由仓库真实产物 `themes/*.json` 与 `terminal/*.json` 直接渲染，包含代码语法高亮、Diff 柔化着色、Git 修饰符与 ANSI 16 色终端。
+> All previews below are rendered directly from the generated `themes/*.json` and `terminal/*.json` artifacts, including syntax highlighting, soft diff tints, Git decorations, and ANSI 16-color terminals.
 
-<img src="assets/screenshots/palettes-light.png" alt="Texzi Origami Glass 5 套浅色主题全览" width="100%" />
+<img src="assets/screenshots/palettes-light.png" alt="Texzi Origami Glass 5 Light Themes Overview" width="100%" />
 
-### 🌙 深色系列 · Dark Collection
+### 🌙 Dark Collection
 
-<img src="assets/screenshots/palettes-dark.png" alt="Texzi Origami Glass 5 套深色主题全览" width="100%" />
+<img src="assets/screenshots/palettes-dark.png" alt="Texzi Origami Glass 5 Dark Themes Overview" width="100%" />
 
 ---
 
-## 🧭 「Texzi 外观」面板与命令
+## 🧭 Appearance Panel & Commands
 
-插件内置专属侧栏面板 **「Texzi 外观」**，分为 **配色**、**设置**、**设计 DNA** 三个可折叠记忆卡片块，采用与 Texzi 一致的 **「明暗模式 × 配色风格」双键独立偏好**：无论你是按昼夜切深浅，还是按心情换色系，两者互不打架，且一键同步界面、编辑器与终端，内置防抖锁避免快速连点乱序。
+The built-in **「Texzi 外观」 (Texzi Appearance)** sidebar panel organizes controls into three collapsible, state-persisted cards (**Palettes**, **Settings**, and **Design DNA**) using Texzi's **dual-key (`mode × palette`)** model: switch Light/Dark independently from your palette, synchronize app + editor + terminal in one click, and rely on built-in rapid-click serialization.
 
-<img src="assets/screenshots/panel-appearance.png" alt="Texzi 外观侧栏面板展示" width="100%" />
+<img src="assets/screenshots/panel-appearance.png" alt="Texzi Appearance Sidebar Panel" width="100%" />
 
-### 内置命令与状态栏入口
+### Commands & Status Bar Entry
 
-| 命令 / 入口 | 作用 |
+| Command / Entry | Action |
 | :--- | :--- |
-| **`Texzi：切换浅色 / 深色`** (`texzi.toggleMode`) | 保持当前 5 套配色不变，一键在浅色 / 深色间切换（若当前未使用 Texzi 配色则重新应用上次方案） |
-| **`Texzi：显示 / 隐藏状态栏配色`** (`texzi.statusBar.toggle`) | 显示或隐藏底部状态栏的「配色名 · 明暗」入口（也可在「Texzi 外观 › 设置」中切换，重启后保留记忆） |
-| **`Texzi 配色：柔光缎带`** (`texzi.palette.soft-ribbon`) | 保持当前明暗模式，直接切到「柔光缎带」并同步终端 |
-| **`Texzi 配色：靛蓝夜海`** (`texzi.palette.indigo-sea`) | 保持当前明暗模式，直接切到「靛蓝夜海」并同步终端 |
-| **`Texzi 配色：秋日暖照`** (`texzi.palette.autumn-glow`) | 保持当前明暗模式，直接切到「秋日暖照」并同步终端 |
-| **`Texzi 配色：酒红琥珀`** (`texzi.palette.burgundy-amber`) | 保持当前明暗模式，直接切到「酒红琥珀」并同步终端 |
-| **`Texzi 配色：素白微岚`** (`texzi.palette.mist-white`) | 保持当前明暗模式，直接切到「素白微岚」并同步终端 |
-| **状态栏 `配色名 · 浅色 / 深色`** | 底部状态栏快捷入口（默认开启，可按需隐藏）；已生效时点击切换明暗，未生效时显示中性 `Texzi` 并支持一键重新应用 |
+| **`Texzi：切换浅色 / 深色`** (`texzi.toggleMode`) | Keeps the active palette and toggles between Light and Dark mode |
+| **`Texzi：显示 / 隐藏状态栏配色`** (`texzi.statusBar.toggle`) | Shows or hides the bottom status bar palette pill (also available in **Panel › Settings**, persisted across restarts) |
+| **`Texzi 配色：柔光缎带`** (`texzi.palette.soft-ribbon`) | Switches to **Soft Ribbon** in the current Light/Dark mode and syncs terminal colors |
+| **`Texzi 配色：靛蓝夜海`** (`texzi.palette.indigo-sea`) | Switches to **Indigo Sea** in the current Light/Dark mode and syncs terminal colors |
+| **`Texzi 配色：秋日暖照`** (`texzi.palette.autumn-glow`) | Switches to **Autumn Glow** in the current Light/Dark mode and syncs terminal colors |
+| **`Texzi 配色：酒红琥珀`** (`texzi.palette.burgundy-amber`) | Switches to **Burgundy Amber** in the current Light/Dark mode and syncs terminal colors |
+| **`Texzi 配色：素白微岚`** (`texzi.palette.mist-white`) | Switches to **Mist White** in the current Light/Dark mode and syncs terminal colors |
+| **Status Bar `Palette · Light / Dark`** | Quick bottom-bar toggle (enabled by default, optional to hide); clicking flips cleanly between Light and Dark |
 
 ---
 
-## 🧩 文件类型徽章与材质分层
+## 🧩 File Type Chips & Material Hierarchy
 
-- **2 套微芯片文件图标主题**（`Texzi 文件徽章 · 浅色` & `Texzi 文件徽章 · 深色`）：覆盖 50+ 常见编程、配置与文档扩展名。核心文本（`.md` / `.markdown` / `.txt` / `README.md`）自带 Texzi 标志性 **120° `z-ribbon` 彩条**；其余代码与工程文件遵循 **Flat-By-Default 降噪原则**，清晰克制不抢视觉重心。
-- **2 份折纸风新建文件模板**：支持在 Orca 新建文件时直接选用 **`Texzi 笔记（带笔记属性）`**（`templates/texzi-note.md`）与 **`Texzi DNA 交接卡（6 行）`**（`templates/dna-handoff.md`）。
+- **2 Micro-Chip File Icon Themes** (`Texzi 文件徽章 · 浅色` &amp; `Texzi 文件徽章 · 深色`): Covers 50+ common programming, config, and document extensions. Primary writing files (`.md`, `.markdown`, `.txt`, `README.md`) carry Texzi's signature **120° `z-ribbon`**, while code and engineering files follow **Flat-By-Default** low-noise styling.
+- **2 Built-In Markdown Templates**: Available directly from Orca's New File menu — **`Texzi Note (with frontmatter)`** (`templates/texzi-note.md`) and **`Texzi DNA Handoff Card`** (`templates/dna-handoff.md`).
 
-<img src="assets/screenshots/file-chips-and-dna.png" alt="Texzi 文件类型徽章与 P0-P3 折纸玻璃材质分层" width="100%" />
+<img src="assets/screenshots/file-chips-and-dna.png" alt="Texzi File Chips and P0-P3 Origami Glass Material Hierarchy" width="100%" />
 
-### 折纸玻璃材质如何适配 Orca？
+### How Origami Glass Adapts to Orca
 
-Orca 主题体系以单色 Token 为主，本插件没有生硬地堆砌杂色，而是把 Texzi 的玻璃层序精准转译为原生等价结构：
+Because Orca's current theme schema accepts flat color tokens, this plugin translates Texzi's glass hierarchy cleanly into native equivalents:
 
-1. **P0 外框洗色（132° 跨面板衔接）**：通过沿 132° 对角渐变分别采样左栏、顶栏、右栏，让跨栏色调自然过渡而非死板纯灰。
-2. **P1 不透明纸面主角**：编辑器、终端与对话区保持纯色纸面，高密度代码和长对话阅读更护眼。
-3. **P2 抬起标签与 `z-ribbon` 彩条**：激活标签页始终呈现纯白 / 亮纸质感，配以对应色系顶部焦点彩条。
-4. **P3 浮层与全量对比度验证**：全量 10 套主题自动通过 WCAG 2.1 ≥ 4.5:1 及 Orca 渲染守卫校验，完整数据见 [`design/contrast-report.md`](./design/contrast-report.md)。
-
----
-
-## 🗺️ 路线图：折纸玻璃完整形态
-
-目前 Orca 应用主题规范仅支持**不透明纯色 Token**（不接受 CSS 渐变与外框透明通道），因此当前版本（`v1.2.0`）只能通过对 Texzi 132° 洗色渐变做**分段单点纯色采样**来近似还原左栏、顶栏与右栏，无法完整呈现原生 Texzi 的连续玻璃外框。
-
-下图是**设定中 Texzi Origami Glass 迁移到 Orca 后本该呈现的完整形态**：
-
-<img src="assets/screenshots/roadmap-origami-vision.png" alt="Texzi Origami Glass for Orca 路线图目标视觉：连续 132° 半透明玻璃外框与不透明纸面" width="100%" />
-
-- **上游追踪 Issue**：已向 Orca 官方提交 Feature Request — **[stablyai/orca#63199 — Support linear gradients and alpha channels for outer chrome tokens in app themes](https://github.com/stablyai/orca/issues/63199)**。
-- **待框架支持后的升级计划**：
-  - [ ] **P0 连续 132° 洗色外框 + 透明通道**：去除左栏 / 顶栏 / 右栏 / 状态栏之间的平色接缝，让整窗外框呈现一条连续 132° 折纸玻璃渐变，并叠加透明通道透出 Windows Mica / Acrylic 与 macOS Vibrancy 系统材质（同时坚守 P1 编辑器、对话区与终端 100% 不透明纸面）。
-  - [ ] **P2 活动标签 3px 渐变 `z-ribbon`**：将活动标签页焦点条从单色升级为与各配色徽标对应的三段式 120° 渐变彩带。
-  - [ ] **P3 半透明磨砂浮层**：命令面板、菜单与悬停浮层升级为局部磨砂玻璃，并在关闭系统透明或开启高对比度模式时确定性回退纯色、保持全量 WCAG ≥ 4.5:1。
-
-> 待 Orca 框架开放上述外框能力后，本插件 5 套配色 × 浅 / 深共 10 套主题将第一时间同步完善至完整形态。
+1. **P0 Outer Frame Wash (132° Cross-Chrome Sampling)**: Samples distinct points along the 132° diagonal wash for the left sidebar, top tab bar, and right sidebar so outer chrome carries subtle directional warmth rather than flat grey.
+2. **P1 Opaque Paper Hero**: Keeps the code editor, terminal, and chat canvas on solid opaque paper for comfortable long-form reading.
+3. **P2 Raised Active Tab &amp; `z-ribbon`**: Lifts the active tab cleanly into the paper surface with a palette-matched focus accent.
+4. **P3 Popovers &amp; Contrast Verification**: All 10 themes automatically pass WCAG 2.1 ≥ 4.5:1 and Orca's renderer contrast guard. Full audit metrics live in [`design/contrast-report.md`](./design/contrast-report.md).
 
 ---
 
-## ⚙️ 推荐搭配配置
+## 🗺️ Roadmap: Full Origami Glass Vision
 
-在 Orca 的 **Settings → Appearance** 中可配合以下设置获得最接近 Texzi 桌面端的体验：
+Orca's app theme specification currently accepts **opaque solid-color tokens only** (no CSS gradients or alpha channels on outer chrome surfaces). As a result, current releases approximate Texzi's 132° wash by sampling flat colors per region rather than rendering one continuous translucent glass frame.
 
-| 设置项 | 推荐值 | 说明 |
+Below is the **intended full vision of Texzi Origami Glass for Orca** once the host framework supports chrome gradients and translucency:
+
+<img src="assets/screenshots/roadmap-origami-vision.png" alt="Texzi Origami Glass for Orca Roadmap Vision: Continuous 132-deg translucent P0 chrome and 100% opaque P1 paper" width="100%" />
+
+- **Upstream Tracking Issue**: Filed with the Orca team — **[stablyai/orca#63199 — Support linear gradients and alpha channels for outer chrome tokens in app themes](https://github.com/stablyai/orca/issues/63199)**.
+- **Planned Upgrades Once Supported**:
+  - [ ] **P0 Continuous 132° Translucent Chrome**: Replace per-region flat color blocks with a single seamless 132° Origami Glass gradient + alpha channel letting Windows Mica/Acrylic and macOS Vibrancy bleed gently through the shell (while keeping P1 editor, chat, and terminal paper 100% opaque).
+  - [ ] **P2 3px Gradient `z-ribbon` Active Tab Indicator**: Upgrade the solid active-tab indicator to each palette's 3-stop 120° `z-ribbon`.
+  - [ ] **P3 Frosted Glass Popovers**: Bring translucent glass styling to command palettes, menus, and hover overlays with deterministic solid fallbacks when system transparency is off or High Contrast is enabled, preserving WCAG ≥ 4.5:1 across all stops.
+
+> As soon as Orca exposes these outer-chrome capabilities, all 5 palettes × Light / Dark (10 themes) will be upgraded to their full Origami Glass form.
+
+---
+
+## ⚙️ Recommended Settings
+
+For the closest match to the native Texzi desktop experience, pair the theme with these settings under **Settings → Appearance**:
+
+| Setting | Recommended Value | Notes |
 | :--- | :--- | :--- |
-| **UI 字体（Windows 11）** | `Segoe UI Variable Text, Microsoft YaHei UI, sans-serif` | 与 Texzi 桌面端一致的现代中文无衬线观感 |
-| **代码 / 终端字体** | `Cascadia Mono, Consolas, monospace` | 配合本插件零斜体 CJK 语法高亮，中英混排对齐舒适 |
-| **文件图标主题** | `Texzi 文件徽章 · 浅色 / 深色` | 在 Settings → Appearance → Icon Theme 中按当前浅/深模式选择 |
-| **窗口背景不透明度** | `1`（不透明纸面） | 保留 P1 不透明纸面的最佳对比度；如需磨砂可自行调低 |
+| **UI Font (Windows 11)** | `Segoe UI Variable Text, Microsoft YaHei UI, sans-serif` | Matches Texzi's crisp native Windows typography |
+| **Code / Terminal Font** | `Cascadia Mono, Consolas, monospace` | Pairs cleanly with zero-italic CJK syntax highlighting |
+| **Icon Theme** | `Texzi 文件徽章 · 浅色 / 深色` | Pick the matching Light/Dark icon theme in Settings → Appearance |
+| **Window Background Opacity** | `1` (opaque paper) | Preserves optimal P1 paper contrast; lower only if you prefer translucent chat/terminal |
 
 ---
 
-## 🛠️ 架构与本地构建
+## 🛠️ Architecture & Local Build
 
 <details>
-<summary>展开查看仓库结构与构建 / 验证命令</summary>
+<summary>Expand repository layout and build / validation commands</summary>
 
 ```text
 texzi-origami-orca/
-├── orca-plugin.json          # Orca 插件清单 (manifestVersion: 2)
-├── worker.mjs                # 插件运行入口（命令、状态栏、面板通信、双键持久化）
-├── assets/                   # 插件图标、商店封面图与 4 张功能展示图
+├── orca-plugin.json             # Orca plugin manifest (manifestVersion: 2)
+├── worker.mjs                   # Plugin worker (commands, status bar, panel bridge, dual-key storage)
+├── assets/                      # Plugin icon, marketplace cover, and showcase screenshots
 ├── panel/
-│   ├── index.html            # 「Texzi 外观」独立交互面板
-│   ├── palettes.json         # 由 build.py 生成的面板配色数据
-│   └── icons/                # 5 套配色专属折纸 Z 徽标
+│   ├── index.html               # "Texzi Appearance" sidebar panel
+│   ├── palettes.json            # Generated palette catalog consumed by the panel
+│   └── icons/                   # Five Origami Z palette emblems
 ├── design/
-│   ├── v050-themes-tokens.json  # 单一真源：5 套配色 × 浅/深折纸玻璃设计 DNA
-│   └── contrast-report.md    # 自动生成的全量 WCAG 2.1 & Orca 守卫审计报告
-├── themes/                   # 自动生成的 10 套 Orca 应用与编辑器主题
-├── terminal/                 # 自动生成的 10 套 Orca 终端 ANSI 16 色主题
-├── icons/                    # 2 套微芯片文件图标主题与矢量徽章 SVG
-├── templates/                # 2 份内置 Markdown 文档模板
-└── tools/build.py            # 零第三方依赖生成器（Python 3 标准库）
+│   ├── v050-themes-tokens.json  # Single source of truth: 5 palettes × Light/Dark design DNA
+│   └── contrast-report.md       # Auto-generated WCAG 2.1 & Orca contrast guard report
+├── themes/                      # Generated 10 Orca app & editor themes
+├── terminal/                    # Generated 10 Orca ANSI 16-color terminal themes
+├── icons/                       # 2 micro-chip file icon themes and SVG assets
+├── templates/                   # 2 built-in Markdown document templates
+└── tools/build.py               # Zero-dependency generator (Python 3 stdlib only)
 ```
 
-如需在本地校验或从 `design/v050-themes-tokens.json` 重新生成全部产物：
+To regenerate all artifacts from `design/v050-themes-tokens.json` and validate locally:
 
 ```bash
-# 重新生成全部 10 套应用主题、10 套终端主题、面板数据与对比度报告
+# Regenerate all 10 app themes, 10 terminal themes, panel data, and contrast report
 python -I -B tools/build.py
 
-# 使用 Orca 官方 CLI 验证清单、资源尺寸与规则合规性
+# Validate manifest, asset dimensions, and theme contrast with Orca's official CLI
 orca plugin validate . --json
 ```
 
@@ -221,15 +225,15 @@ orca plugin validate . --json
 
 ---
 
-## 📜 开源规则（接受 Issue，不接受 PR）
+## 📜 Open Source Policy (Issues Only)
 
-本项目基于 **[MIT 许可证](./LICENSE)** 开源，欢迎自由使用、学习与 Fork。
+Licensed under the **[MIT License](./LICENSE)** — free to use, study, and fork.
 
-在协作维护上，本仓库采用 **「接受 Issue，不接受外部 Pull Request」** 的规则（详见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)）：
+To keep all themes, icons, and contrast audits strictly synchronized with the upstream [Texzi](https://github.com/AiurArtanis/texzi) design system, this repository follows an **Issues-only, no external Pull Requests** maintenance policy (see [`CONTRIBUTING.md`](./CONTRIBUTING.md)):
 
-- ✅ **非常欢迎提交 [Issue](https://github.com/AiurArtanis/texzi-origami-orca/issues/new/choose)**：如果你遇到 Orca 新版本兼容问题、对比度或语法高亮细节建议，或者希望补充某种语言的文件微芯片图标，请随时提 Issue 告诉我。
-- 🚫 **不接受外部 Pull Request**：为保证与上游 [Texzi](https://github.com/AiurArtanis/texzi) 设计系统单一真源和对比度审计口径的完全一致，仓库修改仅由维护者统一合入；外部 PR 将由自动化工作流礼貌说明并自动关闭。
-- 🍴 **自由 Fork**：如需打造个人专属配色或定制版，完全欢迎在 MIT 协议下 Fork 本仓库独立维护。
+- ✅ **[Issues](https://github.com/AiurArtanis/texzi-origami-orca/issues/new/choose) are warmly welcome**: report Orca compatibility issues, contrast or syntax tweaks, or feature ideas anytime.
+- 🚫 **External Pull Requests are not accepted**: changes are merged solely by the maintainer; external PRs are politely explained and auto-closed by workflow.
+- 🍴 **Fork freely**: feel free to fork under the MIT License to create your own customized palettes or variants.
 
 ---
 

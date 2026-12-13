@@ -141,21 +141,6 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 0 0 1px var(--t-seam);
 }
 
-/* Not-applied notice */
-.notice {
-  display: none; margin-top: 10px; padding: 9px 10px;
-  border-radius: var(--r-tab); background: var(--t-surface-recessed);
-}
-.notice.show { display: block; }
-.notice strong { font-size: 12.5px; display: block; }
-.notice p { margin: 2px 0 8px; font-size: 12px; color: var(--t-muted-readable); }
-.primary {
-  border: 0; cursor: pointer; padding: 4px 12px; border-radius: var(--r-field);
-  font-size: 12px; font-weight: 600;
-  background: var(--t-iris); color: var(--t-on-primary);
-}
-.primary:hover { background: var(--t-iris-hover); }
-
 .cards { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .card {
   position: relative; display: block; width: 100%; text-align: left; cursor: pointer;
@@ -210,7 +195,7 @@ button { font: inherit; color: inherit; }
 .meta img { width: 22px; height: 22px; flex: none; border-radius: 5px; margin-top: 1px; }
 .meta .text { min-width: 0; flex: 1; }
 .name { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
-.name .default, .name .last {
+.name .default {
   font-weight: 500; font-size: 11px; padding: 0 5px; border-radius: var(--r-chip);
   background: var(--t-surface-recessed); color: var(--t-ink-2);
 }
@@ -340,7 +325,6 @@ button { font: inherit; color: inherit; }
   flex: none; padding: 0 8px; border-radius: 999px; line-height: 18px;
   background: var(--t-pill-active); color: var(--t-iris-hover); font-weight: 600; font-size: 11px;
 }
-.statusbar.off .pill { background: var(--t-surface-recessed); color: var(--t-ink-2); }
 @keyframes pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
@@ -373,11 +357,6 @@ button { font: inherit; color: inherit; }
             <button type="button" role="radio" data-mode="light" aria-checked="true" tabindex="0">浅色</button>
             <button type="button" role="radio" data-mode="dark" aria-checked="false" tabindex="-1">深色</button>
           </div>
-        </div>
-        <div class="notice" id="notice">
-          <strong id="notice-title">Orca 当前没有使用 Texzi 配色</strong>
-          <p id="notice-desc">可能在设置里换了主题，或被其他插件替换。</p>
-          <button type="button" class="primary" id="reapply">重新应用</button>
         </div>
         <div class="cards" role="radiogroup" aria-labelledby="h-look" id="cards"></div>
       </div></div></div>
@@ -448,7 +427,7 @@ button { font: inherit; color: inherit; }
   const $ = (id) => document.getElementById(id)
   const root = document.documentElement
 
-  let S = null        // { palette, name, mode, appliedAt, applied, statusBarVisible, collapsed, version, palettes }
+  let S = null        // { palette, name, mode, appliedAt, statusBarVisible, collapsed, version, palettes }
   let collapsed = {}  // { look?: boolean, settings?: boolean, dna?: boolean }
   let busy = false
   let queued = null   // the latest choice made while an apply was running
@@ -485,7 +464,7 @@ button { font: inherit; color: inherit; }
     if (collapsed.look) {
       const chip = document.createElement('span')
       chip.className = 'sumchip'
-      chip.textContent = S.applied ? look() : '未生效'
+      chip.textContent = look()
       fsLook.replaceChildren(chip)
     } else {
       fsLook.textContent = '同时切换界面、编辑器与终端'
@@ -520,14 +499,13 @@ button { font: inherit; color: inherit; }
     $('sw').setAttribute('aria-checked', String(on))
     const desc = $('opt-t2')
     if (on) {
-      const statusText = S.applied ? look() : 'Texzi'
       const chip = document.createElement('span')
       chip.className = 'kbdchip'
-      chip.textContent = `◇ ${statusText}`
+      chip.textContent = `◇ ${look()}`
       desc.replaceChildren(
         document.createTextNode('显示为 '),
         chip,
-        document.createTextNode(`，点击可${S.applied ? '切换浅色 / 深色' : '重新应用配色'}。`)
+        document.createTextNode('，点击可切换浅色 / 深色。')
       )
     } else {
       desc.textContent = '已隐藏。明暗与配色仍可在上方切换；也可用命令「Texzi：显示 / 隐藏状态栏配色」重新打开。'
@@ -540,29 +518,15 @@ button { font: inherit; color: inherit; }
     root.dataset.mode = S.mode
     root.classList.toggle('dark', S.mode === 'dark')
     $('emblem').src = `icons/${p.id}.png`
-    $('status').classList.toggle('off', !S.applied)
-    $('pill').textContent = S.applied ? look() : '未生效'
+    $('pill').textContent = look()
     $('rs').textContent = t['ribbon-start']
     $('rm').textContent = t['ribbon-middle']
     $('re').textContent = t['ribbon-end']
 
     for (const b of $('seg').children) {
-      const on = S.applied && b.dataset.mode === S.mode
+      const on = b.dataset.mode === S.mode
       b.setAttribute('aria-checked', String(on))
-      b.tabIndex = b.dataset.mode === S.mode ? 0 : -1
-    }
-
-    $('notice').classList.toggle('show', !S.applied)
-    if (!S.applied) {
-      if (S.appliedAt) {
-        $('notice-title').textContent = 'Orca 当前没有使用 Texzi 配色'
-        $('notice-desc').textContent = '可能在设置里换了主题，或被其他插件替换。'
-        $('reapply').textContent = `重新应用 ${look()}`
-      } else {
-        $('notice-title').textContent = '尚未应用 Texzi 配色'
-        $('notice-desc').textContent = '选择下方任意配色，同步切换界面、编辑器与终端。'
-        $('reapply').textContent = `应用 ${look()}`
-      }
+      b.tabIndex = on ? 0 : -1
     }
 
     renderSettings()
@@ -587,12 +551,12 @@ button { font: inherit; color: inherit; }
     const focused = document.activeElement?.dataset?.id
     host.replaceChildren(...S.palettes.map((p) => {
       const t = p[S.mode]
-      const on = S.applied && p.id === S.palette
+      const on = p.id === S.palette
       const b = document.createElement('button')
       b.type = 'button'
       b.className = 'card'; b.dataset.id = p.id
       b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on))
-      b.tabIndex = p.id === S.palette ? 0 : -1
+      b.tabIndex = on ? 0 : -1
       const vars = {
         ws: t['wash-start'], wm: t['wash-mid'], we: t['wash-end'], paper: t.paper, tab: t['tab-active-bg'],
         ink: t['ink-1'], h1: t['syn-h1'], iris: t.iris, rs: t['ribbon-start'], rm: t['ribbon-middle'], re: t['ribbon-end'],
@@ -615,12 +579,10 @@ button { font: inherit; color: inherit; }
         <span class="zr" aria-hidden="true"></span>`
       b.querySelector('img').src = `icons/${p.id}.png`
       b.querySelector('.n').textContent = p.name
-      const addChip = (cls, txt) => {
-        const d = document.createElement('span'); d.className = cls; d.textContent = txt
+      if (p.isDefault) {
+        const d = document.createElement('span'); d.className = 'default'; d.textContent = '默认'
         b.querySelector('.name').insertBefore(d, b.querySelector('.check'))
       }
-      if (p.isDefault) addChip('default', '默认')
-      if (!S.applied && S.appliedAt && p.id === S.palette) addChip('last', '上次')
       b.querySelector('.tag').textContent = shortTag(p.tagline)
       b.setAttribute('aria-label', `${p.name}，${shortTag(p.tagline)}`)
       b.addEventListener('click', () => apply(p.id, S.mode))
@@ -634,10 +596,6 @@ button { font: inherit; color: inherit; }
     if (busy) {
       queued = { palette, mode }
       status('busy', `稍后应用 ${pal(palette).name} · ${MODE_LABEL[mode]}…`)
-      return
-    }
-    if (S.applied && palette === S.palette && mode === S.mode) {
-      status('applied', `已是当前外观：${pal(palette).name} · ${MODE_LABEL[mode]}`)
       return
     }
     busy = true
@@ -667,7 +625,6 @@ button { font: inherit; color: inherit; }
       name: r.name,
       mode: r.mode,
       appliedAt: r.appliedAt,
-      applied: true,
       statusBarVisible: r.statusBarVisible ?? S.statusBarVisible,
       version: r.version ?? S.version,
     }
@@ -681,7 +638,7 @@ button { font: inherit; color: inherit; }
     $('sw').disabled = true
     try {
       const r = await orca.plugin.request('texzi.statusBar.set', { visible: next }, { timeoutMs: 10000 })
-      S = { ...S, statusBarVisible: r.statusBarVisible, applied: r.applied ?? S.applied }
+      S = { ...S, statusBarVisible: r.statusBarVisible }
       renderSettings()
       renderFolds()
     } catch (err) {
@@ -716,7 +673,6 @@ button { font: inherit; color: inherit; }
     void toggleStatusBar()
   })
   $('sw').addEventListener('click', () => void toggleStatusBar())
-  $('reapply').addEventListener('click', () => { if (S) void apply(S.palette, S.mode) })
 
   // roving focus: arrows move, Enter / Space apply (applying is a whole-app repaint)
   $('cards').addEventListener('keydown', (e) => {
@@ -742,11 +698,11 @@ button { font: inherit; color: inherit; }
     $('seg').querySelector(`[data-mode="${m}"]`).focus()
   })
 
-  // Worker push events
+  // Worker push events (fully event-driven; zero polling)
   orca.plugin.on('texzi.applied', (r) => { if (S && !busy) onApplied(r) })
   orca.plugin.on('texzi.statusBar', (r) => {
     if (!S || !r) return
-    S = { ...S, statusBarVisible: r.statusBarVisible, applied: r.applied ?? S.applied }
+    S = { ...S, statusBarVisible: r.statusBarVisible }
     renderSettings()
     renderFolds()
   })
@@ -754,23 +710,6 @@ button { font: inherit; color: inherit; }
     if (!next || typeof next !== 'object') return
     collapsed = { ...next }
     renderFolds()
-  })
-  orca.plugin.on('texzi.sync', (r) => {
-    if (!S || busy || !r) return
-    S = { ...S, applied: r.applied, statusBarVisible: r.statusBarVisible ?? S.statusBarVisible }
-    paint()
-  })
-
-  // Detect external theme changes in Orca Settings immediately while panel is open
-  orca.on('theme', () => {
-    if (!S || busy) return
-    orca.plugin.request('texzi.state').then((s) => {
-      if (!s || busy) return
-      if (s.applied !== S.applied || s.statusBarVisible !== S.statusBarVisible) {
-        S = { ...S, applied: s.applied, statusBarVisible: s.statusBarVisible }
-        paint()
-      }
-    }, () => {})
   })
 
   orca.plugin.request('texzi.state').then((s) => {
