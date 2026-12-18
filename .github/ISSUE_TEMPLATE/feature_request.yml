@@ -16,7 +16,7 @@ body:
       options:
         - 新增文件类型徽章图标（如 .zig / .svelte 等）
         - 语法高亮 / Diff / 终端配色优化
-        - 「Texzi 外观」面板或命令交互体验
+        - 「折纸玻璃」面板或命令交互体验
         - 与新版本 Orca 特性的适配
         - 其他建议
     validations:

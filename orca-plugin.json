@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "texzi-origami-orca",
   "name": "Texzi Origami Glass",
-  "version": "1.2.1",
-  "description": "把 Texzi「折纸玻璃」设计 DNA 带进 Orca：「Texzi 外观」面板一键切换 5 套配色 × 浅/深（界面、编辑器、终端同步），不透明纸面、132° 外框洗色取样、z-ribbon 活动标签、文件类型徽章与无斜体 CJK 语法色。",
+  "version": "1.2.2",
+  "description": "把 Texzi「折纸玻璃」设计 DNA 带进 Orca：「折纸玻璃」面板一键切换 5 套配色 × 浅/深（界面、编辑器、终端同步），不透明纸面、132° 外框洗色取样、z-ribbon 活动标签、文件类型徽章与无斜体 CJK 语法色。",
   "author": {
     "name": "AiurArtanis",
     "url": "https://github.com/AiurArtanis"
@@ -19,8 +19,8 @@
   "screenshots": [
     {
       "path": "assets/screenshots/panel-appearance.png",
-      "alt": "Texzi Appearance sidebar panel in Soft Ribbon Light, Indigo Sea Dark, and Burgundy Amber Dark showing dual-key mode and palette switches",
-      "caption": "「Texzi 外观」面板：明暗与配色独立切换，一键同步界面、编辑器与终端"
+      "alt": "Origami Glass (折纸玻璃) sidebar panel in Soft Ribbon Light, Indigo Sea Dark, and Burgundy Amber Dark showing dual-key mode and palette switches",
+      "caption": "「折纸玻璃」面板：明暗与配色独立切换，一键同步界面、编辑器与终端"
     },
     {
       "path": "assets/screenshots/palettes-light.png",
@@ -187,9 +187,10 @@
     "panels": [
       {
         "id": "appearance",
-        "title": "Texzi 外观",
+        "title": "折纸玻璃",
         "icon": {
-          "path": "M5 6h14L5 18h14",
+          "path": "M5 3.5H19A1.5 1.5 0 0 1 20.5 5V13.5L13.5 20.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5ZM13.5 20.5V15A1.5 1.5 0 0 1 15 13.5H20.5M7.5 11.5L11.5 7.5M10 14.5L14.5 10",
+          "viewBox": "0 0 24 24",
           "mode": "stroke"
         },
         "entry": "panel/index.html"

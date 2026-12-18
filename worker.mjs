@@ -24,7 +24,7 @@ async function loadCatalog() {
 async function loadVersion() {
   if (!pluginVersion) {
     const manifest = JSON.parse(await readFile(new URL('orca-plugin.json', ROOT), 'utf8'))
-    pluginVersion = manifest.version || '1.2.1'
+    pluginVersion = manifest.version || '1.2.2'
   }
   return pluginVersion
 }
@@ -160,7 +160,7 @@ export default function activate(orca) {
     const next = await setStatusBarVisible(!s.statusBarVisible)
     return next.statusBarVisible
       ? 'Texzi：已在状态栏显示当前配色'
-      : 'Texzi：已隐藏状态栏配色项（可在「Texzi 外观 › 设置」重新打开）'
+      : 'Texzi：已隐藏状态栏配色项（可在「折纸玻璃 › 设置」重新打开）'
   })
   for (const id of ['soft-ribbon', 'indigo-sea', 'autumn-glow', 'burgundy-amber', 'mist-white']) {
     orca.commands.register(`texzi.palette.${id}`, async () => {
