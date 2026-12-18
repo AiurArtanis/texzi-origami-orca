@@ -10,7 +10,7 @@
 
 <p>
   <strong>Bringing <a href="https://github.com/AiurArtanis/texzi">Texzi</a>'s "Origami Glass" design system natively to <a href="https://orca.dev">Orca</a></strong><br/>
-  5 Signature Palettes × Light / Dark (10 App &amp; Terminal Themes) · 50+ File Micro-Chip Icons · One-Click Appearance Panel
+  5 Signature Palettes × Light / Dark (10 App &amp; Terminal Themes) · 50+ File Micro-Chip Icons · One-Click Origami Glass Panel
 </p>
 
 <p>
@@ -33,7 +33,7 @@
 <p>
   <a href="#-quick-install">Quick Install</a> ·
   <a href="#-5-palettes--light--dark-gallery">Palettes</a> ·
-  <a href="#-appearance-panel--commands">Appearance Panel</a> ·
+  <a href="#-origami-glass-panel--commands">Origami Glass Panel</a> ·
   <a href="#-file-type-chips--material-hierarchy">File Chips &amp; DNA</a> ·
   <a href="#-roadmap-full-origami-glass-vision">Roadmap</a> ·
   <a href="#-recommended-settings">Recommended Settings</a> ·
@@ -74,10 +74,10 @@ orca plugin install AiurArtanis/texzi-origami-orca
 - **Community Plugin Marketplace**: Visit the [Orca Plugin Page](https://orca.dev/plugins/aiurartanis/texzi-origami-orca), or open **Settings → Plugins** inside Orca and search for **`Texzi Origami Glass`**.
 - **Install from Git URL**: Open **Settings → Plugins → Add plugin → From a Git URL…** and paste:
   ```text
-  https://github.com/AiurArtanis/texzi-origami-orca#v1.2.1
+  https://github.com/AiurArtanis/texzi-origami-orca#v1.2.2
   ```
 
-> 💡 Once installed, open the **「Texzi 外观」 (Texzi Appearance)** sidebar panel, or click the bottom status bar pill (`Palette · Light / Dark`) to toggle between Light and Dark modes instantly.
+> 💡 Once installed, open the **「折纸玻璃」 (Origami Glass)** sidebar panel (identified by its folded-glass pane icon), or click the bottom status bar pill (`Palette · Light / Dark`) to toggle between Light and Dark modes instantly.
 
 <details>
 <summary>🔒 <strong>Permissions &amp; Execution Model (Full Transparency)</strong></summary>
@@ -117,18 +117,18 @@ Every palette is derived directly from [Texzi](https://github.com/AiurArtanis/te
 
 ---
 
-## 🧭 Appearance Panel & Commands
+## 🧭 Origami Glass Panel & Commands
 
-The built-in **「Texzi 外观」 (Texzi Appearance)** sidebar panel organizes controls into three collapsible, state-persisted cards (**Palettes**, **Settings**, and **Design DNA**) using Texzi's **dual-key (`mode × palette`)** model: switch Light/Dark independently from your palette, synchronize app + editor + terminal in one click, and rely on built-in rapid-click serialization.
+The built-in **「折纸玻璃」 (Origami Glass)** sidebar panel — updated with the **Origami Folded Glass Pane** sidebar icon — organizes controls into three collapsible, state-persisted cards (**Palettes**, **Settings**, and **Design DNA**) using Texzi's **dual-key (`mode × palette`)** model: switch Light/Dark independently from your palette, synchronize app + editor + terminal in one click, and rely on built-in rapid-click serialization.
 
-<img src="assets/screenshots/panel-appearance.png" alt="Texzi Appearance Sidebar Panel" width="100%" />
+<img src="assets/screenshots/panel-appearance.png" alt="Origami Glass (折纸玻璃) Sidebar Panel" width="100%" />
 
 ### Commands & Status Bar Entry
 
 | Command / Entry | Action |
 | :--- | :--- |
 | **`Texzi：切换浅色 / 深色`** (`texzi.toggleMode`) | Keeps the active palette and toggles between Light and Dark mode |
-| **`Texzi：显示 / 隐藏状态栏配色`** (`texzi.statusBar.toggle`) | Shows or hides the bottom status bar palette pill (also available in **Panel › Settings**, persisted across restarts) |
+| **`Texzi：显示 / 隐藏状态栏配色`** (`texzi.statusBar.toggle`) | Shows or hides the bottom status bar palette pill (also available in **「折纸玻璃」 › Settings**, persisted across restarts) |
 | **`Texzi 配色：柔光缎带`** (`texzi.palette.soft-ribbon`) | Switches to **Soft Ribbon** in the current Light/Dark mode and syncs terminal colors |
 | **`Texzi 配色：靛蓝夜海`** (`texzi.palette.indigo-sea`) | Switches to **Indigo Sea** in the current Light/Dark mode and syncs terminal colors |
 | **`Texzi 配色：秋日暖照`** (`texzi.palette.autumn-glow`) | Switches to **Autumn Glow** in the current Light/Dark mode and syncs terminal colors |
@@ -158,19 +158,48 @@ Because Orca's current theme schema accepts flat color tokens, this plugin trans
 
 ## 🗺️ Roadmap: Full Origami Glass Vision
 
+> **Future Concepts · Pending Upstream Orca Host APIs**: The concepts below illustrate the full experience planned for **「折纸玻璃」 (Origami Glass)** once the required Orca host capabilities are exposed to plugins. To keep the experience honest and predictable, `v1.2.2` intentionally ships **no placeholder/fake docking switches** and **no panel-local substitute transition animations** — each capability will ship end-to-end as soon as its upstream issue lands.
+
+### 1. Left App Rail Entry & Bidirectional Panel Docking
+
+In newer Orca builds with the left **App Rail**, plugins currently cannot declare or switch their panel placement at runtime. Once host support lands, **「折纸玻璃」** will surface its folded-glass pane icon directly in the left App Rail via a toggle inside **Settings** (move to left App Rail when ON, return to the right sidebar when OFF), remembering placement across restarts and falling back gracefully to the right sidebar on older Orca versions:
+
+<img src="assets/screenshots/roadmap-left-rail-docking.png" alt="Future Concept: Origami Glass (折纸玻璃) panel docked in Orca left App Rail with toggle switch back to right sidebar" width="100%" />
+
+- **Status**: Future concept (depends on Orca Host API; **no fake switch in `v1.2.2`**)
+- **Upstream Tracking Issue**: **[stablyai/orca#72820 — Expose App Rail placement and active dock side for plugin panels](https://github.com/stablyai/orca/issues/72820)**
+- **Planned Upgrades Once Supported**:
+  - [ ] Add a **Left App Rail docking toggle** under **「折纸玻璃」 › Settings** so the panel can dock on the left App Rail (coexisting alongside right-side tools) or return cleanly to the right sidebar.
+  - [ ] Persist the chosen dock side in `storage:own` and detect host support automatically so older Orca versions continue docking on the right without errors.
+
+### 2. Full-Window Directional Theme Transition
+
+Plugin panels run inside an isolated host frame and cannot render overlays across the full Orca window. Once `appearance.apply` supports host-rendered directional transitions, switching any palette or Light/Dark mode will sweep an **Origami Glass crease** across the entire window starting from whichever side **「折纸玻璃」** is currently docked on (**Left → Right** from the left App Rail, or **Right → Left** from the right sidebar):
+
+<img src="assets/screenshots/roadmap-directional-transition.png" alt="Future Concept: Dual-direction mid-sweep storyboard showing Left-to-Right and Right-to-Left full-window Origami Glass theme transitions" width="100%" />
+
+- **Status**: Future concept (depends on Orca Host API; **no panel-local substitute animation in `v1.2.2`**)
+- **Upstream Tracking Issue**: **[stablyai/orca#72821 — Allow host-rendered directional window transitions in `appearance.apply`](https://github.com/stablyai/orca/issues/72821)**
+- **Planned Upgrades Once Supported**:
+  - [ ] **Dock-Aware Full-Window Sweep**: Trigger a single compositor-driven diagonal glass sweep covering sidebars, tab strip, editor, terminal, and status bar (`Left → Right` when docked left; `Right → Left` when docked right).
+  - [ ] **Rapid-Click Latest-Wins & Reduced Motion**: Cancel/coalesce overlapping rapid switches cleanly to the latest target, and honor `prefers-reduced-motion: reduce` with an instant cut.
+
+### 3. Continuous 132° Translucent Outer Chrome & Frosted Surfaces
+
 Orca's app theme specification currently accepts **opaque solid-color tokens only** (no CSS gradients or alpha channels on outer chrome surfaces). As a result, current releases approximate Texzi's 132° wash by sampling flat colors per region rather than rendering one continuous translucent glass frame.
 
-Below is the **intended full vision of Texzi Origami Glass for Orca** once the host framework supports chrome gradients and translucency:
+Below is the **intended full material vision of Texzi Origami Glass for Orca** once the host framework supports chrome gradients and translucency:
 
-<img src="assets/screenshots/roadmap-origami-vision.png" alt="Texzi Origami Glass for Orca Roadmap Vision: Continuous 132-deg translucent P0 chrome and 100% opaque P1 paper" width="100%" />
+<img src="assets/screenshots/roadmap-origami-vision.png" alt="Future Concept: Continuous 132-deg translucent P0 chrome and 100% opaque P1 paper" width="100%" />
 
-- **Upstream Tracking Issue**: Filed with the Orca team — **[stablyai/orca#63199 — Support linear gradients and alpha channels for outer chrome tokens in app themes](https://github.com/stablyai/orca/issues/63199)**.
+- **Status**: Future concept (depends on Orca App Theme schema support)
+- **Upstream Tracking Issue**: **[stablyai/orca#63199 — Support linear gradients and alpha channels for outer chrome tokens in app themes](https://github.com/stablyai/orca/issues/63199)**
 - **Planned Upgrades Once Supported**:
   - [ ] **P0 Continuous 132° Translucent Chrome**: Replace per-region flat color blocks with a single seamless 132° Origami Glass gradient + alpha channel letting Windows Mica/Acrylic and macOS Vibrancy bleed gently through the shell (while keeping P1 editor, chat, and terminal paper 100% opaque).
   - [ ] **P2 3px Gradient `z-ribbon` Active Tab Indicator**: Upgrade the solid active-tab indicator to each palette's 3-stop 120° `z-ribbon`.
   - [ ] **P3 Frosted Glass Popovers**: Bring translucent glass styling to command palettes, menus, and hover overlays with deterministic solid fallbacks when system transparency is off or High Contrast is enabled, preserving WCAG ≥ 4.5:1 across all stops.
 
-> As soon as Orca exposes these outer-chrome capabilities, all 5 palettes × Light / Dark (10 themes) will be upgraded to their full Origami Glass form.
+> As soon as Orca exposes each of these host capabilities, **「折纸玻璃」 (Origami Glass)** and all 5 palettes × Light / Dark (10 themes) will be upgraded promptly.
 
 ---
 
@@ -198,7 +227,7 @@ texzi-origami-orca/
 ├── worker.mjs                   # Plugin worker (commands, status bar, panel bridge, dual-key storage)
 ├── assets/                      # Plugin icon, marketplace cover, and showcase screenshots
 ├── panel/
-│   ├── index.html               # "Texzi Appearance" sidebar panel
+│   ├── index.html               # "Origami Glass (折纸玻璃)" sidebar panel
 │   ├── palettes.json            # Generated palette catalog consumed by the panel
 │   └── icons/                   # Five Origami Z palette emblems
 ├── design/

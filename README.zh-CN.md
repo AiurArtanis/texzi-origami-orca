@@ -10,7 +10,7 @@
 
 <p>
   <strong>将 <a href="https://github.com/AiurArtanis/texzi">Texzi</a> 的「折纸玻璃 · Origami Glass」视觉系统原生带入 <a href="https://orca.dev">Orca</a></strong><br/>
-  5 套主题色系 × 浅 / 深 10 套全量界面与终端配色 · 50+ 文件微芯片徽章 · 一键同步外观面板
+  5 套主题色系 × 浅 / 深 10 套全量界面与终端配色 · 50+ 文件微芯片徽章 · 一键同步「折纸玻璃」面板
 </p>
 
 <p>
@@ -33,7 +33,7 @@
 <p>
   <a href="#-快速安装">快速安装</a> ·
   <a href="#-5-套配色--浅--深全景">配色图鉴</a> ·
-  <a href="#-texzi-外观面板与命令">外观面板</a> ·
+  <a href="#-折纸玻璃面板与命令">折纸玻璃面板</a> ·
   <a href="#-文件类型徽章与材质分层">文件徽章 & DNA</a> ·
   <a href="#-路线图折纸玻璃完整形态">路线图</a> ·
   <a href="#-推荐搭配配置">推荐配置</a> ·
@@ -74,10 +74,10 @@ orca plugin install AiurArtanis/texzi-origami-orca
 - **社区插件目录**：访问 [Orca 插件页面](https://orca.dev/plugins/aiurartanis/texzi-origami-orca)，或在 Orca 客户端内进入 **Settings → Plugins** 搜索 **`Texzi Origami Glass`**。
 - **Git URL 直接安装**：进入 **Settings → Plugins → Add plugin → From a Git URL…**，粘贴以下地址并安装：
   ```text
-  https://github.com/AiurArtanis/texzi-origami-orca#v1.2.1
+  https://github.com/AiurArtanis/texzi-origami-orca#v1.2.2
   ```
 
-> 💡 安装后即可在侧边栏打开 **「Texzi 外观」** 面板，或在底部状态栏直接点击 `配色名 · 浅色 / 深色`（随当前配色自动更新）快速切换浅色 / 深色。
+> 💡 安装后即可在侧边栏通过**折纸玻璃视窗图标**打开 **「折纸玻璃」** 面板，或在底部状态栏直接点击 `配色名 · 浅色 / 深色`（随当前配色自动更新）快速切换浅色 / 深色。
 
 <details>
 <summary>🔒 <strong>查看插件权限与运行模型（完全透明）</strong></summary>
@@ -117,18 +117,18 @@ orca plugin install AiurArtanis/texzi-origami-orca
 
 ---
 
-## 🧭 「Texzi 外观」面板与命令
+## 🧭 「折纸玻璃」面板与命令
 
-插件内置专属侧栏面板 **「Texzi 外观」**，分为 **配色**、**设置**、**设计 DNA** 三个可折叠记忆卡片块，采用与 Texzi 一致的 **「明暗模式 × 配色风格」双键独立偏好**：无论你是按昼夜切深浅，还是按心情换色系，两者互不打架，且一键同步界面、编辑器与终端，内置防抖锁避免快速连点乱序。
+插件内置专属侧栏面板 **「折纸玻璃」**（侧栏图标已更新为「折纸玻璃视窗」线框图标），分为 **配色**、**设置**、**设计 DNA** 三个可折叠记忆卡片块，采用与 Texzi 一致的 **「明暗模式 × 配色风格」双键独立偏好**：无论你是按昼夜切深浅，还是按心情换色系，两者互不打架，且一键同步界面、编辑器与终端，内置防抖锁避免快速连点乱序。
 
-<img src="assets/screenshots/panel-appearance.png" alt="Texzi 外观侧栏面板展示" width="100%" />
+<img src="assets/screenshots/panel-appearance.png" alt="「折纸玻璃」侧栏面板展示" width="100%" />
 
 ### 内置命令与状态栏入口
 
 | 命令 / 入口 | 作用 |
 | :--- | :--- |
 | **`Texzi：切换浅色 / 深色`** (`texzi.toggleMode`) | 保持当前 5 套配色不变，一键在浅色 / 深色间切换 |
-| **`Texzi：显示 / 隐藏状态栏配色`** (`texzi.statusBar.toggle`) | 显示或隐藏底部状态栏的「配色名 · 明暗」入口（也可在「Texzi 外观 › 设置」中切换，重启后保留记忆） |
+| **`Texzi：显示 / 隐藏状态栏配色`** (`texzi.statusBar.toggle`) | 显示或隐藏底部状态栏的「配色名 · 明暗」入口（也可在「折纸玻璃 › 设置」中切换，重启后保留记忆） |
 | **`Texzi 配色：柔光缎带`** (`texzi.palette.soft-ribbon`) | 保持当前明暗模式，直接切到「柔光缎带」并同步终端 |
 | **`Texzi 配色：靛蓝夜海`** (`texzi.palette.indigo-sea`) | 保持当前明暗模式，直接切到「靛蓝夜海」并同步终端 |
 | **`Texzi 配色：秋日暖照`** (`texzi.palette.autumn-glow`) | 保持当前明暗模式，直接切到「秋日暖照」并同步终端 |
@@ -158,19 +158,48 @@ Orca 主题体系以单色 Token 为主，本插件没有生硬地堆砌杂色�
 
 ## 🗺️ 路线图：折纸玻璃完整形态
 
+> **未来概念说明 · 依赖 Orca 上游宿主能力**：以下路线图展示的是 **「折纸玻璃」** 在 Orca 开放对应宿主 API 后规划实现的完整体验。为保持交互诚实与可预期，`v1.2.2` 版本**不提供无效占位假开关**，也**不以面板局部动画冒充全窗过渡**——相关上游能力落地后将第一时间完整实装。
+
+### 1. 新版左侧 App Rail 入口与左右双向停靠
+
+目前 Orca 尚未向插件开放左侧 **App Rail** 面板放置声明与运行时停靠位查询能力。待宿主支持后，**「折纸玻璃」** 将以全新「折纸玻璃视窗」图标进驻左侧 App Rail，并在 **设置** 卡片提供一键停靠开关（开启停靠左侧 App Rail 与右侧工具并存，关闭平滑切回右侧栏），重启保留记忆并在旧版 Orca 自动回退右侧：
+
+<img src="assets/screenshots/roadmap-left-rail-docking.png" alt="未来概念图：「折纸玻璃」面板通过折纸玻璃视窗图标停靠新版 Orca 左侧 App Rail 并支持通过开关切回右侧栏" width="100%" />
+
+- **当前状态**：未来概念（依赖 Orca 宿主 API；**`v1.2.2` 不提供假开关**）
+- **上游追踪 Issue**：**[stablyai/orca#72820 — Expose App Rail placement and active dock side for plugin panels](https://github.com/stablyai/orca/issues/72820)**
+- **待宿主支持后的升级计划**：
+  - [ ] 在 **「折纸玻璃 › 设置」** 新增左侧停靠开关，支持将面板从右侧栏移至新版左侧 App Rail，关闭即切回右侧。
+  - [ ] 通过 `storage:own` 持久化停靠偏好，并按宿主能力检测在旧版 Orca 上自动兼容回退右侧栏。
+
+### 2. 从面板所在侧横扫全窗的方向性主题过渡
+
+插件面板运行在受宿主隔离的视图框架内，无法跨出自身边界渲染全窗口遮罩。待 `appearance.apply` 支持由宿主渲染方向性窗口过渡后，切换配色或浅 / 深模式时将自动识别 **「折纸玻璃」** 当前停靠侧，并沿对应方向触发整窗**折纸玻璃折痕扫屏**（停靠左侧时 **左 → 右** 横扫全窗，停靠右侧时 **右 → 左** 横扫全窗）：
+
+<img src="assets/screenshots/roadmap-directional-transition.png" alt="未来概念图：切换配色或浅深模式时从「折纸玻璃」面板所在侧横扫全窗的双向分镜（左→右 / 右→左）" width="100%" />
+
+- **当前状态**：未来概念（依赖 Orca 宿主 API；**`v1.2.2` 不上局部替代动画**）
+- **上游追踪 Issue**：**[stablyai/orca#72821 — Allow host-rendered directional window transitions in `appearance.apply`](https://github.com/stablyai/orca/issues/72821)**
+- **待宿主支持后的升级计划**：
+  - [ ] **感知面板侧的全窗扫屏**：由宿主合成层统一覆盖侧栏、标签栏、编辑器、终端与状态栏（面板在左则 **左 → 右**，面板在右则 **右 → 左**）。
+  - [ ] **快速连点合并与减弱动态兼容**：高频连点按 **Latest-Wins** 取消旧帧并只保留最新目标；检测到 `prefers-reduced-motion: reduce` 时自动切换为无位移即时生效。
+
+### 3. P0 连续 132° 半透明玻璃外框与磨砂浮层
+
 目前 Orca 应用主题规范仅支持**不透明纯色 Token**（不接受 CSS 渐变与外框透明通道），因此当前版本只能通过对 Texzi 132° 洗色渐变做**分段单点纯色采样**来近似还原左栏、顶栏与右栏，无法完整呈现原生 Texzi 的连续玻璃外框。
 
-下图是**设定中 Texzi Origami Glass 迁移到 Orca 后本该呈现的完整形态**：
+下图是**设定中 Texzi Origami Glass 迁移到 Orca 后本该呈现的完整材质形态**：
 
-<img src="assets/screenshots/roadmap-origami-vision.png" alt="Texzi Origami Glass for Orca 路线图目标视觉：连续 132° 半透明玻璃外框与不透明纸面" width="100%" />
+<img src="assets/screenshots/roadmap-origami-vision.png" alt="未来概念图：连续 132° 半透明玻璃外框与 100% 不透明纸面" width="100%" />
 
-- **上游追踪 Issue**：已向 Orca 官方提交 Feature Request — **[stablyai/orca#63199 — Support linear gradients and alpha channels for outer chrome tokens in app themes](https://github.com/stablyai/orca/issues/63199)**。
+- **当前状态**：未来概念（依赖 Orca 应用主题外框 Token 规范扩展）
+- **上游追踪 Issue**：**[stablyai/orca#63199 — Support linear gradients and alpha channels for outer chrome tokens in app themes](https://github.com/stablyai/orca/issues/63199)**
 - **待框架支持后的升级计划**：
   - [ ] **P0 连续 132° 洗色外框 + 透明通道**：去除左栏 / 顶栏 / 右栏 / 状态栏之间的平色接缝，让整窗外框呈现一条连续 132° 折纸玻璃渐变，并叠加透明通道透出 Windows Mica / Acrylic 与 macOS Vibrancy 系统材质（同时坚守 P1 编辑器、对话区与终端 100% 不透明纸面）。
   - [ ] **P2 活动标签 3px 渐变 `z-ribbon`**：将活动标签页焦点条从单色升级为与各配色徽标对应的三段式 120° 渐变彩带。
   - [ ] **P3 半透明磨砂浮层**：命令面板、菜单与悬停浮层升级为局部磨砂玻璃，并在关闭系统透明或开启高对比度模式时确定性回退纯色、保持全量 WCAG ≥ 4.5:1。
 
-> 待 Orca 框架开放上述外框能力后，本插件 5 套配色 × 浅 / 深共 10 套主题将第一时间同步完善至完整形态。
+> 待 Orca 宿主逐步开放上述能力后，**「折纸玻璃」** 面板与 5 套配色 × 浅 / 深共 10 套主题将第一时间同步完善至完整形态。
 
 ---
 
@@ -198,7 +227,7 @@ texzi-origami-orca/
 ├── worker.mjs                # 插件运行入口（命令、状态栏、面板通信、双键持久化）
 ├── assets/                   # 插件图标、商店封面图与功能展示图
 ├── panel/
-│   ├── index.html            # 「Texzi 外观」独立交互面板
+│   ├── index.html            # 「折纸玻璃」独立交互面板
 │   ├── palettes.json         # 由 build.py 生成的面板配色数据
 │   └── icons/                # 5 套配色专属折纸 Z 徽标
 ├── design/
