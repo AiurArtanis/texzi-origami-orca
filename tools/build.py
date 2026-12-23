@@ -26,7 +26,25 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = ROOT / "design" / "v050-themes-tokens.json"
 
 MODES = ("light", "dark")
-MODE_LABEL = {"light": "浅色", "dark": "深色"}
+MODE_LABEL = {"light": "Light", "dark": "Dark"}
+PALETTE_EN = {
+    "soft-ribbon": ("Soft Ribbon", "Mist lavender wash, warm apricot-pearl fold, and airy satin paper"),
+    "indigo-sea": ("Indigo Sea", "Midnight indigo and glacial cyan wash with cobalt fold accents"),
+    "autumn-glow": ("Autumn Glow", "Warm cream paper and amber sunlight with pale jade and sage folds"),
+    "burgundy-amber": ("Burgundy Amber", "Deep burgundy with honey gold and warm amber highlights"),
+    "mist-white": ("Mist White", "Pure pearl white and calm slate blue-grey for minimal distraction"),
+}
+
+
+def english_meta(pid: str) -> tuple[str, str]:
+    """Require explicit non-empty English metadata so new palettes never silently fall back to Chinese."""
+    entry = PALETTE_EN.get(pid)
+    if not entry or not entry[0].strip() or not entry[1].strip():
+        raise ValueError(
+            f"Missing English translation in PALETTE_EN for palette {pid!r}. "
+            "Add (en_name, en_tagline) to tools/build.py before building."
+        )
+    return entry[0].strip(), entry[1].strip()
 
 # ---------------------------------------------------------------------------
 # Color math
@@ -537,7 +555,7 @@ def build_icons(palette: dict, out: Path) -> list:
             "folderNamesExpanded": {f: muted_open for f in MUTED_FOLDERS},
         }
         (out / f"chips-{mode}.json").write_text(json.dumps(theme, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        contributions.append({"id": f"texzi-chips-{mode}", "title": f"Texzi 文件徽章 · {MODE_LABEL[mode]}", "path": f"icons/chips-{mode}.json"})
+        contributions.append({"id": f"texzi-chips-{mode}", "title": f"Texzi File Chips · {MODE_LABEL[mode]}", "path": f"icons/chips-{mode}.json"})
     return contributions
 
 
@@ -820,6 +838,7 @@ def main() -> int:
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SOURCE
     dna = json.loads(src.read_text(encoding="utf-8"))
     palettes = sorted(dna["palettes"].items(), key=lambda kv: kv[1]["order"])
+    en_catalog = {pid: english_meta(pid) for pid, _ in palettes}
 
     (ROOT / "panel").mkdir(exist_ok=True)
     for d in ("themes", "terminal"):
@@ -830,10 +849,11 @@ def main() -> int:
 
     themes, terms, report, total_fails = [], [], [], 0
     for pid, pal in palettes:
+        en_name, _ = en_catalog[pid]
         for mode in MODES:
             t = pal[mode]
             key = f"{pid}-{mode}"
-            title = f"Texzi {pal['displayName']} · {MODE_LABEL[mode]}"
+            title = f"Texzi {en_name} · {MODE_LABEL[mode]}"
             tok = app_tokens(t, mode)
             colors = token_colors(t)
             theme = {"schemaVersion": 1, "base": mode, "tokens": tok, "tokenColors": colors}
@@ -857,8 +877,10 @@ def main() -> int:
         "palettes": [
             {
                 "id": pid,
-                "name": pal["displayName"],
-                "tagline": pal.get("tagline", ""),
+                "name": en_catalog[pid][0],
+                "nameZh": pal["displayName"],
+                "tagline": en_catalog[pid][1],
+                "taglineZh": pal.get("tagline", ""),
                 "isDefault": bool(pal.get("isDefault")),
                 "light": {k: pal["light"][k] for k in keep},
                 "dark": {k: pal["dark"][k] for k in keep},
