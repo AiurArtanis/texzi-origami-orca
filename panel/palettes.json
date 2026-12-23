@@ -3,8 +3,10 @@
  "palettes": [
   {
    "id": "soft-ribbon",
-   "name": "柔光缎带",
-   "tagline": "雾蓝紫外带、杏米珠光中折与柔光缎面（默认基准，主题色不变，仅换图标与无绿彩条）",
+   "name": "Soft Ribbon",
+   "nameZh": "柔光缎带",
+   "tagline": "Mist lavender wash, warm apricot-pearl fold, and airy satin paper",
+   "taglineZh": "雾蓝紫外带、杏米珠光中折与柔光缎面（默认基准，主题色不变，仅换图标与无绿彩条）",
    "isDefault": true,
    "light": {
     "wash-start": "#FCF0EF",
@@ -87,8 +89,10 @@
   },
   {
    "id": "indigo-sea",
-   "name": "靛蓝夜海",
-   "tagline": "午夜靛蓝与冷青外带，搭配冰光钴蓝中折（按定稿图标重校准）",
+   "name": "Indigo Sea",
+   "nameZh": "靛蓝夜海",
+   "tagline": "Midnight indigo and glacial cyan wash with cobalt fold accents",
+   "taglineZh": "午夜靛蓝与冷青外带，搭配冰光钴蓝中折（按定稿图标重校准）",
    "isDefault": false,
    "light": {
     "wash-start": "#E8F0FC",
@@ -171,8 +175,10 @@
   },
   {
    "id": "autumn-glow",
-   "name": "秋日暖照",
-   "tagline": "奶油纸色与秋阳暖光，搭配浅玉绿与雾鼠尾草绿中折（替代原石墨冷银）",
+   "name": "Autumn Glow",
+   "nameZh": "秋日暖照",
+   "tagline": "Warm cream paper and amber sunlight with pale jade and sage folds",
+   "taglineZh": "奶油纸色与秋阳暖光，搭配浅玉绿与雾鼠尾草绿中折（替代原石墨冷银）",
    "isDefault": false,
    "light": {
     "wash-start": "#FAF1DF",
@@ -255,8 +261,10 @@
   },
   {
    "id": "burgundy-amber",
-   "name": "酒红琥珀",
-   "tagline": "酒红主色搭配蜜金与暖橙高光，温润琥珀质感（保持不变）",
+   "name": "Burgundy Amber",
+   "nameZh": "酒红琥珀",
+   "tagline": "Deep burgundy with honey gold and warm amber highlights",
+   "taglineZh": "酒红主色搭配蜜金与暖橙高光，温润琥珀质感（保持不变）",
    "isDefault": false,
    "light": {
     "wash-start": "#FCEFE3",
@@ -339,8 +347,10 @@
   },
   {
    "id": "mist-white",
-   "name": "素白微岚",
-   "tagline": "珍珠素白与自然中性灰蓝，极简低干扰与细腻层次（保持不变）",
+   "name": "Mist White",
+   "nameZh": "素白微岚",
+   "tagline": "Pure pearl white and calm slate blue-grey for minimal distraction",
+   "taglineZh": "珍珠素白与自然中性灰蓝，极简低干扰与细腻层次（保持不变）",
    "isDefault": false,
    "light": {
     "wash-start": "#F7F5F2",

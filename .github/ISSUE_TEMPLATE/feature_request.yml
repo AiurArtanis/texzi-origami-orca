@@ -1,33 +1,32 @@
-name: 💡 建议与图标需求 / Feature Request
-description: 提出体验优化建议、新增文件扩展名徽章或配色微调想法
+name: 💡 Feature Request / 建议与图标需求
+description: Suggest UX improvements, new file-chip extensions, or palette tweaks / 提出体验优化、文件徽章或配色微调建议
 title: "[Suggestion] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        欢迎提出改进建议或新增常见文件扩展名的 Texzi 徽章需求！
-        注：本仓库**仅接受 Issue，不接受外部 Pull Request**（详见 [CONTRIBUTING.md](../../CONTRIBUTING.md)）。
+        Feature ideas and new file-extension chip requests are welcome!
+        Note: This repository accepts **Issues only** and does not accept external Pull Requests (see [CONTRIBUTING.md](../../CONTRIBUTING.md)).
+        欢迎提出改进建议或新增文件徽章需求！本仓库**仅接受 Issue，不接受外部 PR**。
 
   - type: dropdown
     id: category
     attributes:
-      label: 建议类型
+      label: Category / 建议类型
       options:
-        - 新增文件类型徽章图标（如 .zig / .svelte 等）
-        - 语法高亮 / Diff / 终端配色优化
-        - 「折纸玻璃」面板或命令交互体验
-        - 与新版本 Orca 特性的适配
-        - 其他建议
+        - New file-chip extension icon (e.g., .zig / .svelte) / 新增文件类型徽章图标
+        - Syntax highlighting / Diff / Terminal palette polish / 语法高亮与终端配色优化
+        - Origami Glass panel (折纸玻璃面板), bilingual UX, or commands / 面板、双语与命令体验
+        - New Orca host capability adoption / 新版本 Orca 特性适配
+        - Other suggestion / 其他建议
     validations:
       required: true
 
   - type: textarea
     id: details
     attributes:
-      label: 详细说明
-      description: 请说明你希望改善的使用场景和具体需求。
+      label: Details / 详细说明
+      description: Describe the use case and what you would like to improve.
       placeholder: |
-        例如：希望能为 `.zig` / `.nix` 补充对应的 Texzi 文件徽章图标……
-    validations:
-      required: true
+        e.g., Please add a Texzi file chip for `.nix` / `.gleam` files...

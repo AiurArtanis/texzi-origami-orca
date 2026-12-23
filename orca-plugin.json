@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "texzi-origami-orca",
   "name": "Texzi Origami Glass",
-  "version": "1.2.2",
-  "description": "把 Texzi「折纸玻璃」设计 DNA 带进 Orca：「折纸玻璃」面板一键切换 5 套配色 × 浅/深（界面、编辑器、终端同步），不透明纸面、132° 外框洗色取样、z-ribbon 活动标签、文件类型徽章与无斜体 CJK 语法色。",
+  "version": "1.3.0",
+  "description": "Texzi's Origami Glass design system for Orca: 5 palettes × light/dark (10 app & terminal themes), 50+ file chips, and a one-click sidebar panel.",
   "author": {
     "name": "AiurArtanis",
     "url": "https://github.com/AiurArtanis"
@@ -13,31 +13,31 @@
   "license": "MIT",
   "icon": "assets/icon.png",
   "cover": {
-    "path": "assets/cover.png",
+    "path": "assets/en/cover.png",
     "alt": "Texzi Origami Glass light and dark Orca themes with syntax highlighting, diff gutters, terminal palette, and five palette cards"
   },
   "screenshots": [
     {
-      "path": "assets/screenshots/panel-appearance.png",
-      "alt": "Origami Glass (折纸玻璃) sidebar panel in Soft Ribbon Light, Indigo Sea Dark, and Burgundy Amber Dark showing dual-key mode and palette switches",
-      "caption": "「折纸玻璃」面板：明暗与配色独立切换，一键同步界面、编辑器与终端"
+      "path": "assets/screenshots/en/panel-appearance.png",
+      "alt": "Origami Glass panel in Soft Ribbon Light, Indigo Sea Dark, and Burgundy Amber Dark showing mode/palette switches, language toggle, and Design DNA",
+      "caption": "Origami Glass panel: dual-key light/dark × 5 palettes, status bar & language settings, and live Design DNA"
     },
     {
-      "path": "assets/screenshots/palettes-light.png",
+      "path": "assets/screenshots/en/palettes-light.png",
       "alt": "All five Texzi Origami Glass light themes showing code editor, diff lines and gutters, git decorations, and ANSI 16 terminal colors",
-      "caption": "5 套浅色主题全览（编辑器 · Diff · 终端 ANSI 16 色）",
+      "caption": "5 Light Themes overview (Editor · Diff · Terminal ANSI 16)",
       "theme": "light"
     },
     {
-      "path": "assets/screenshots/palettes-dark.png",
+      "path": "assets/screenshots/en/palettes-dark.png",
       "alt": "All five Texzi Origami Glass dark themes showing code editor, diff lines and gutters, git decorations, and ANSI 16 terminal colors",
-      "caption": "5 套深色主题全览（编辑器 · Diff · 终端 ANSI 16 色）",
+      "caption": "5 Dark Themes overview (Editor · Diff · Terminal ANSI 16)",
       "theme": "dark"
     },
     {
-      "path": "assets/screenshots/file-chips-and-dna.png",
+      "path": "assets/screenshots/en/file-chips-and-dna.png",
       "alt": "Texzi File Chips light and dark icon sets with z-ribbon Markdown badges alongside the P0 to P3 Origami Glass material hierarchy",
-      "caption": "Texzi 文件类型徽章（浅 / 深）与 P0–P3 折纸玻璃材质分层"
+      "caption": "Texzi File Chips (Light / Dark) & P0–P3 Origami Glass material hierarchy"
     }
   ],
   "engines": {
@@ -57,129 +57,129 @@
     "themes": [
       {
         "id": "texzi-soft-ribbon-light",
-        "title": "Texzi 柔光缎带 · 浅色",
+        "title": "Texzi Soft Ribbon · Light",
         "path": "themes/soft-ribbon-light.json"
       },
       {
         "id": "texzi-soft-ribbon-dark",
-        "title": "Texzi 柔光缎带 · 深色",
+        "title": "Texzi Soft Ribbon · Dark",
         "path": "themes/soft-ribbon-dark.json"
       },
       {
         "id": "texzi-indigo-sea-light",
-        "title": "Texzi 靛蓝夜海 · 浅色",
+        "title": "Texzi Indigo Sea · Light",
         "path": "themes/indigo-sea-light.json"
       },
       {
         "id": "texzi-indigo-sea-dark",
-        "title": "Texzi 靛蓝夜海 · 深色",
+        "title": "Texzi Indigo Sea · Dark",
         "path": "themes/indigo-sea-dark.json"
       },
       {
         "id": "texzi-autumn-glow-light",
-        "title": "Texzi 秋日暖照 · 浅色",
+        "title": "Texzi Autumn Glow · Light",
         "path": "themes/autumn-glow-light.json"
       },
       {
         "id": "texzi-autumn-glow-dark",
-        "title": "Texzi 秋日暖照 · 深色",
+        "title": "Texzi Autumn Glow · Dark",
         "path": "themes/autumn-glow-dark.json"
       },
       {
         "id": "texzi-burgundy-amber-light",
-        "title": "Texzi 酒红琥珀 · 浅色",
+        "title": "Texzi Burgundy Amber · Light",
         "path": "themes/burgundy-amber-light.json"
       },
       {
         "id": "texzi-burgundy-amber-dark",
-        "title": "Texzi 酒红琥珀 · 深色",
+        "title": "Texzi Burgundy Amber · Dark",
         "path": "themes/burgundy-amber-dark.json"
       },
       {
         "id": "texzi-mist-white-light",
-        "title": "Texzi 素白微岚 · 浅色",
+        "title": "Texzi Mist White · Light",
         "path": "themes/mist-white-light.json"
       },
       {
         "id": "texzi-mist-white-dark",
-        "title": "Texzi 素白微岚 · 深色",
+        "title": "Texzi Mist White · Dark",
         "path": "themes/mist-white-dark.json"
       }
     ],
     "terminalThemes": [
       {
         "id": "texzi-soft-ribbon-light",
-        "title": "Texzi 柔光缎带 · 浅色",
+        "title": "Texzi Soft Ribbon · Light",
         "path": "terminal/soft-ribbon-light.json"
       },
       {
         "id": "texzi-soft-ribbon-dark",
-        "title": "Texzi 柔光缎带 · 深色",
+        "title": "Texzi Soft Ribbon · Dark",
         "path": "terminal/soft-ribbon-dark.json"
       },
       {
         "id": "texzi-indigo-sea-light",
-        "title": "Texzi 靛蓝夜海 · 浅色",
+        "title": "Texzi Indigo Sea · Light",
         "path": "terminal/indigo-sea-light.json"
       },
       {
         "id": "texzi-indigo-sea-dark",
-        "title": "Texzi 靛蓝夜海 · 深色",
+        "title": "Texzi Indigo Sea · Dark",
         "path": "terminal/indigo-sea-dark.json"
       },
       {
         "id": "texzi-autumn-glow-light",
-        "title": "Texzi 秋日暖照 · 浅色",
+        "title": "Texzi Autumn Glow · Light",
         "path": "terminal/autumn-glow-light.json"
       },
       {
         "id": "texzi-autumn-glow-dark",
-        "title": "Texzi 秋日暖照 · 深色",
+        "title": "Texzi Autumn Glow · Dark",
         "path": "terminal/autumn-glow-dark.json"
       },
       {
         "id": "texzi-burgundy-amber-light",
-        "title": "Texzi 酒红琥珀 · 浅色",
+        "title": "Texzi Burgundy Amber · Light",
         "path": "terminal/burgundy-amber-light.json"
       },
       {
         "id": "texzi-burgundy-amber-dark",
-        "title": "Texzi 酒红琥珀 · 深色",
+        "title": "Texzi Burgundy Amber · Dark",
         "path": "terminal/burgundy-amber-dark.json"
       },
       {
         "id": "texzi-mist-white-light",
-        "title": "Texzi 素白微岚 · 浅色",
+        "title": "Texzi Mist White · Light",
         "path": "terminal/mist-white-light.json"
       },
       {
         "id": "texzi-mist-white-dark",
-        "title": "Texzi 素白微岚 · 深色",
+        "title": "Texzi Mist White · Dark",
         "path": "terminal/mist-white-dark.json"
       }
     ],
     "iconThemes": [
       {
         "id": "texzi-chips-light",
-        "title": "Texzi 文件徽章 · 浅色",
+        "title": "Texzi File Chips · Light",
         "path": "icons/chips-light.json"
       },
       {
         "id": "texzi-chips-dark",
-        "title": "Texzi 文件徽章 · 深色",
+        "title": "Texzi File Chips · Dark",
         "path": "icons/chips-dark.json"
       }
     ],
     "newFiles": [
       {
         "id": "texzi-note",
-        "title": "Texzi 笔记（带笔记属性）",
+        "title": "Texzi Note (with frontmatter)",
         "extension": ".md",
         "template": "templates/texzi-note.md"
       },
       {
         "id": "texzi-dna-handoff",
-        "title": "Texzi DNA 交接卡（6 行）",
+        "title": "Texzi DNA Handoff Card (6-Line)",
         "extension": ".md",
         "template": "templates/dna-handoff.md"
       }
@@ -187,7 +187,7 @@
     "panels": [
       {
         "id": "appearance",
-        "title": "折纸玻璃",
+        "title": "Origami Glass",
         "icon": {
           "path": "M5 3.5H19A1.5 1.5 0 0 1 20.5 5V13.5L13.5 20.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5ZM13.5 20.5V15A1.5 1.5 0 0 1 15 13.5H20.5M7.5 11.5L11.5 7.5M10 14.5L14.5 10",
           "viewBox": "0 0 24 24",
@@ -199,31 +199,35 @@
     "commands": [
       {
         "id": "texzi.toggleMode",
-        "title": "Texzi：切换浅色 / 深色"
+        "title": "Texzi: Toggle Light / Dark"
       },
       {
         "id": "texzi.statusBar.toggle",
-        "title": "Texzi：显示 / 隐藏状态栏配色"
+        "title": "Texzi: Show / Hide Status Bar Item"
+      },
+      {
+        "id": "texzi.language.toggle",
+        "title": "Texzi: Switch Language (English / 简体中文)"
       },
       {
         "id": "texzi.palette.soft-ribbon",
-        "title": "Texzi 配色：柔光缎带"
+        "title": "Texzi Palette: Soft Ribbon"
       },
       {
         "id": "texzi.palette.indigo-sea",
-        "title": "Texzi 配色：靛蓝夜海"
+        "title": "Texzi Palette: Indigo Sea"
       },
       {
         "id": "texzi.palette.autumn-glow",
-        "title": "Texzi 配色：秋日暖照"
+        "title": "Texzi Palette: Autumn Glow"
       },
       {
         "id": "texzi.palette.burgundy-amber",
-        "title": "Texzi 配色：酒红琥珀"
+        "title": "Texzi Palette: Burgundy Amber"
       },
       {
         "id": "texzi.palette.mist-white",
-        "title": "Texzi 配色：素白微岚"
+        "title": "Texzi Palette: Mist White"
       }
     ],
     "statusBarItems": [
@@ -231,7 +235,7 @@
         "id": "palette",
         "text": "Texzi",
         "icon": "layers",
-        "tooltip": "Texzi 折纸玻璃",
+        "tooltip": "Texzi Origami Glass",
         "command": "texzi.toggleMode"
       }
     ]

@@ -5,7 +5,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 
 **Total pairs below target: 0**
 
-### Texzi 柔光缎带 · 浅色 — all pass
+### Texzi Soft Ribbon · Light — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -64,7 +64,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 13.54 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 柔光缎带 · 深色 — all pass
+### Texzi Soft Ribbon · Dark — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -123,7 +123,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 9.82 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 靛蓝夜海 · 浅色 — all pass
+### Texzi Indigo Sea · Light — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -182,7 +182,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 13.72 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 靛蓝夜海 · 深色 — all pass
+### Texzi Indigo Sea · Dark — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -241,7 +241,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 9.61 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 秋日暖照 · 浅色 — all pass
+### Texzi Autumn Glow · Light — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -300,7 +300,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 12.52 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 秋日暖照 · 深色 — all pass
+### Texzi Autumn Glow · Dark — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -359,7 +359,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 9.61 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 酒红琥珀 · 浅色 — all pass
+### Texzi Burgundy Amber · Light — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -418,7 +418,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 13.29 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 酒红琥珀 · 深色 — all pass
+### Texzi Burgundy Amber · Dark — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -477,7 +477,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 10.83 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 素白微岚 · 浅色 — all pass
+### Texzi Mist White · Light — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |
@@ -536,7 +536,7 @@ Targets follow Texzi DESIGN.md: 4.5:1 for readable text, 3:1 for focus/non-text 
 | terminal `selectionForeground` on `selectionBackground` | 12.94 | 4.5 | ✅ |
 | Orca paint-guard dropped tokens | 0 | 0 | ✅ |
 
-### Texzi 素白微岚 · 深色 — all pass
+### Texzi Mist White · Dark — all pass
 
 | Pair | Ratio | Target | |
 | :-- | --: | --: | :-: |

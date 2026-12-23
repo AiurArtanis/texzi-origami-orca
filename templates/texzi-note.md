@@ -1,12 +1,12 @@
 ---
-分类: 
-标签: []
+category:
+tags: []
 ---
 
-# 新笔记
+# New Note
 
-从这里开始写。纸面保持安静，重点交给标题层级与留白。
+Start writing here. Keep the paper calm and let heading hierarchy and whitespace lead.
 
-## 小节
+## Section
 
 - 

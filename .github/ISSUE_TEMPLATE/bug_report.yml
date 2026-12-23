@@ -1,57 +1,57 @@
-name: 🐛 问题反馈 / Bug Report
-description: 反馈配色异常、对比度不足、Orca 兼容问题或面板显示 Bug
+name: 🐛 Bug Report / 问题反馈
+description: Report color/contrast issues, Orca compatibility problems, or panel bugs / 反馈配色、对比度、兼容或面板问题
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        感谢反馈！本仓库**欢迎提交 Issue**，但不接受外部 Pull Request（详见 [CONTRIBUTING.md](../../CONTRIBUTING.md)）。
-        请尽量补充 Orca 版本、触发配色及截图，以便快速复现和修复。
+        Thank you for reporting! **Issues are welcome**, while external Pull Requests are not accepted (see [CONTRIBUTING.md](../../CONTRIBUTING.md)).
+        感谢反馈！本仓库**欢迎提交 Issue**，不接受外部 PR。请尽量补充 Orca 版本、配色与截图。
 
   - type: input
     id: orca-version
     attributes:
-      label: Orca 版本与操作系统
-      description: 例如：Orca 1.4.292 · Windows 11 / macOS 15
-      placeholder: "Orca 1.4.292 / Windows 11"
+      label: Orca Version & OS / Orca 版本与操作系统
+      description: e.g., Orca 1.4.313 · Windows 11 / macOS 15
+      placeholder: "Orca 1.4.313 / Windows 11"
     validations:
       required: true
 
   - type: dropdown
     id: palette
     attributes:
-      label: 出现问题的配色主题
+      label: Affected Palette / 出现问题的配色主题
       multiple: true
       options:
-        - 柔光缎带 · 浅色 (Soft Ribbon Light)
-        - 柔光缎带 · 深色 (Soft Ribbon Dark)
-        - 靛蓝夜海 · 浅色 (Indigo Sea Light)
-        - 靛蓝夜海 · 深色 (Indigo Sea Dark)
-        - 秋日暖照 · 浅色 (Autumn Glow Light)
-        - 秋日暖照 · 深色 (Autumn Glow Dark)
-        - 酒红琥珀 · 浅色 (Burgundy Amber Light)
-        - 酒红琥珀 · 深色 (Burgundy Amber Dark)
-        - 素白微岚 · 浅色 (Mist White Light)
-        - 素白微岚 · 深色 (Mist White Dark)
-        - 文件徽章图标 / 「折纸玻璃」面板 / 全部主题
+        - Soft Ribbon · Light (柔光缎带 · 浅色)
+        - Soft Ribbon · Dark (柔光缎带 · 深色)
+        - Indigo Sea · Light (靛蓝夜海 · 浅色)
+        - Indigo Sea · Dark (靛蓝夜海 · 深色)
+        - Autumn Glow · Light (秋日暖照 · 浅色)
+        - Autumn Glow · Dark (秋日暖照 · 深色)
+        - Burgundy Amber · Light (酒红琥珀 · 浅色)
+        - Burgundy Amber · Dark (酒红琥珀 · 深色)
+        - Mist White · Light (素白微岚 · 浅色)
+        - Mist White · Dark (素白微岚 · 深色)
+        - File Chips / Origami Glass Panel (折纸玻璃面板) / All Themes
     validations:
       required: true
 
   - type: textarea
     id: description
     attributes:
-      label: 问题描述与复现步骤
-      description: 描述在哪个界面（编辑器、Diff、终端、对话区、侧栏、外观面板等）出现了什么视觉或功能问题。
+      label: Description & Steps to Reproduce / 问题描述与复现步骤
+      description: Describe where the visual or functional issue appears (editor, diff, terminal, chat, sidebar, or Origami Glass panel).
       placeholder: |
-        1. 切换到 ...
-        2. 打开 ...
-        3. 观察到 ...（期望看到 ...）
+        1. Switch to ...
+        2. Open ...
+        3. Observed ... (expected ...)
     validations:
       required: true
 
   - type: textarea
     id: screenshots
     attributes:
-      label: 截图或补充信息（可选）
-      description: 直接拖拽或粘贴截图即可（请注意遮盖私密项目名或敏感信息）。
+      label: Screenshots or Extra Context (Optional) / 截图或补充信息（可选）
+      description: Drag and drop screenshots here (please redact sensitive project names or tokens).

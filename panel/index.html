@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>折纸玻璃</title>
+<title>Origami Glass</title>
 <style>
 /* Before the worker answers, borrow Orca's own theme; afterwards every
    --t-* is a Texzi token of the active palette (see paint()). */
@@ -77,6 +77,22 @@ button { font: inherit; color: inherit; }
 .title { min-width: 0; flex: 1; }
 .title h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
 .title p { margin: 0; font-size: 12px; color: var(--t-muted-readable); }
+.langbar {
+  display: inline-flex; flex: none; padding: 2px; gap: 2px;
+  background: var(--t-surface-recessed);
+  border-radius: var(--r-field);
+}
+.langbar button {
+  border: 0; background: transparent; cursor: pointer;
+  padding: 2px 7px; border-radius: 5px; font-size: 11px; color: var(--t-ink-2);
+  line-height: 1.45; white-space: nowrap;
+}
+.langbar button:hover { background: var(--t-pill-hover); color: var(--t-ink-1); }
+.langbar button[aria-checked="true"] {
+  background: var(--t-tab-active-bg); color: var(--t-ink-1); font-weight: 600;
+  box-shadow: 0 0 0 1px var(--t-seam);
+}
+.langbar button[aria-disabled="true"] { opacity: .6; cursor: progress; }
 
 /* P1: opaque collapsible paper sheets */
 .sheet {
@@ -214,10 +230,13 @@ button { font: inherit; color: inherit; }
 /* Settings sheet */
 .opts { display: flex; flex-direction: column; }
 .opt { display: flex; align-items: flex-start; gap: 12px; padding: 6px 0 4px; cursor: pointer; }
-.opt + .opt { border-top: 1px solid var(--t-divider-hairline); margin-top: 6px; padding-top: 10px; }
-.opt .txt { flex: 1; min-width: 0; }
-.opt .t1 { font-size: 13px; font-weight: 600; color: var(--t-ink-1); }
-.opt .t2 { font-size: 12px; color: var(--t-muted-readable); margin-top: 2px; }
+.opt-block { display: flex; flex-direction: column; gap: 4px; padding: 6px 0 4px; cursor: default; }
+.opt + .opt, .opt-block + .opt, .opt + .opt-block { border-top: 1px solid var(--t-divider-hairline); margin-top: 6px; padding-top: 10px; }
+.opt .txt, .opt-block .txt { flex: 1; min-width: 0; }
+.opt .t1, .opt-block .t1 { font-size: 13px; font-weight: 600; color: var(--t-ink-1); }
+.opt .t2, .opt-block .t2 { font-size: 12px; color: var(--t-muted-readable); margin-top: 2px; }
+.opt-block .seg button { padding: 3px 10px; white-space: nowrap; }
+.opt-block .seg button[aria-disabled="true"] { opacity: .6; cursor: progress; }
 .kbdchip {
   display: inline-flex; align-items: center; font-size: 11.5px; padding: 0 6px;
   border-radius: var(--r-chip); background: var(--t-surface-recessed); color: var(--t-ink-1);
@@ -337,43 +356,57 @@ button { font: inherit; color: inherit; }
   <header class="chrome">
     <img class="emblem" id="emblem" alt="" src="icons/soft-ribbon.png">
     <div class="title">
-      <h1>折纸玻璃</h1>
-      <p>Texzi · Origami Glass</p>
+      <h1 id="h-title">Origami Glass</h1>
+      <p id="h-sub">Texzi Design System</p>
+    </div>
+    <div class="langbar" role="radiogroup" id="lang-quick" aria-label="Language">
+      <button type="button" role="radio" data-lang="en" aria-checked="true" tabindex="0">EN</button>
+      <button type="button" role="radio" data-lang="zh-CN" aria-checked="false" tabindex="-1">中文</button>
     </div>
   </header>
 
   <main class="scroll">
-    <!-- 1. 配色 -->
+    <!-- 1. Palettes / 配色 -->
     <section class="sheet fold" data-k="look" aria-labelledby="h-look">
       <button type="button" class="fhead" aria-expanded="true" aria-controls="fb-look">
         <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="ft" id="h-look">配色</span>
-        <span class="fs" id="fs-look">同时切换界面、编辑器与终端</span>
+        <span class="ft" id="h-look">Palettes</span>
+        <span class="fs" id="fs-look">Syncs app, editor &amp; terminal</span>
       </button>
       <div class="fbody" id="fb-look"><div class="finner"><div class="fpad">
         <div class="row">
-          <h2 class="label" id="h-mode">明暗</h2>
+          <h2 class="label" id="h-mode">Mode</h2>
           <div class="seg" role="radiogroup" aria-labelledby="h-mode" id="seg">
-            <button type="button" role="radio" data-mode="light" aria-checked="true" tabindex="0">浅色</button>
-            <button type="button" role="radio" data-mode="dark" aria-checked="false" tabindex="-1">深色</button>
+            <button type="button" role="radio" data-mode="light" aria-checked="true" tabindex="0">Light</button>
+            <button type="button" role="radio" data-mode="dark" aria-checked="false" tabindex="-1">Dark</button>
           </div>
         </div>
         <div class="cards" role="radiogroup" aria-labelledby="h-look" id="cards"></div>
       </div></div></div>
     </section>
 
-    <!-- 2. 设置 -->
+    <!-- 2. Settings / 设置 -->
     <section class="sheet fold" data-k="settings" aria-labelledby="h-settings">
       <button type="button" class="fhead" aria-expanded="true" aria-controls="fb-settings">
         <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="ft" id="h-settings">设置</span>
+        <span class="ft" id="h-settings">Settings</span>
         <span class="fs" id="fs-settings"></span>
       </button>
       <div class="fbody" id="fb-settings"><div class="finner"><div class="fpad" style="padding-top:2px">
         <div class="opts">
+          <div class="opt-block" id="opt-lang">
+            <div class="row">
+              <div class="t1" id="lang-t1">Language</div>
+              <div class="seg" role="radiogroup" aria-labelledby="lang-t1" id="lang-seg">
+                <button type="button" role="radio" data-lang="en" aria-checked="true" tabindex="0">English</button>
+                <button type="button" role="radio" data-lang="zh-CN" aria-checked="false" tabindex="-1">简体中文</button>
+              </div>
+            </div>
+            <div class="t2" id="lang-t2">Switches panel, status bar, tooltips, and messages. Saved across restarts.</div>
+          </div>
           <div class="opt" id="opt-status">
             <div class="txt">
-              <div class="t1" id="opt-t1">在状态栏显示当前配色</div>
+              <div class="t1" id="opt-t1">Show active palette in status bar</div>
               <div class="t2" id="opt-t2"></div>
             </div>
             <button type="button" class="switch" id="sw" role="switch" aria-checked="true" aria-labelledby="opt-t1"></button>
@@ -382,11 +415,11 @@ button { font: inherit; color: inherit; }
       </div></div></div>
     </section>
 
-    <!-- 3. 设计 DNA -->
+    <!-- 3. Design DNA / 设计 DNA -->
     <section class="sheet fold" data-k="dna" aria-labelledby="h-dna">
       <button type="button" class="fhead" aria-expanded="true" aria-controls="fb-dna">
         <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="ft" id="h-dna">设计 DNA</span>
+        <span class="ft" id="h-dna">Design DNA</span>
         <span class="fs" id="fs-dna"></span>
       </button>
       <div class="fbody" id="fb-dna"><div class="finner"><div class="fpad">
@@ -395,11 +428,11 @@ button { font: inherit; color: inherit; }
           <div class="ribbon-bar"></div>
           <div class="ribbon-stops"><span id="rs"></span><span id="rm"></span><span id="re"></span></div>
         </div>
-        <div class="layers" aria-label="材质分层">
-          <div class="layer l0"><i></i><b>P0</b><small>外框洗色</small></div>
-          <div class="layer l1"><i></i><b>P1</b><small>不透明纸面</small></div>
-          <div class="layer l2"><i></i><b>P2</b><small>抬起标签</small></div>
-          <div class="layer l3"><i></i><b>P3</b><small>浮层</small></div>
+        <div class="layers" id="layers" aria-label="Material hierarchy">
+          <div class="layer l0"><i></i><b>P0</b><small id="l0-txt">Outer Wash</small></div>
+          <div class="layer l1"><i></i><b>P1</b><small id="l1-txt">Opaque Paper</small></div>
+          <div class="layer l2"><i></i><b>P2</b><small id="l2-txt">Raised Tab</small></div>
+          <div class="layer l3"><i></i><b>P3</b><small id="l3-txt">Popover</small></div>
         </div>
       </div></div></div>
     </section>
@@ -407,7 +440,7 @@ button { font: inherit; color: inherit; }
 
   <footer class="statusbar" id="status" data-state="idle" role="status" aria-live="polite">
     <span class="dot"></span>
-    <span class="msg" id="msg">正在连接…</span>
+    <span class="msg" id="msg">Connecting…</span>
     <span class="pill" id="pill">—</span>
   </footer>
 </div>
@@ -419,39 +452,173 @@ button { font: inherit; color: inherit; }
 <script>
 (() => {
   const orca = window.orca
-  const MODE_LABEL = { light: '浅色', dark: '深色' }
-  const SWATCHES = [
-    ['paper', '纸面'], ['ink-1', '墨色'], ['iris', '鸢尾'],
-    ['selected-bg', '选中'], ['success-fg', '青瓷 · 已存'], ['warning-fg', '杏色 · 未存'],
-  ]
+  const I18N = {
+    en: {
+      docTitle: 'Origami Glass',
+      headerTitle: 'Origami Glass',
+      headerSub: 'Texzi Design System',
+      langAria: 'Language',
+      lookTitle: 'Palettes',
+      lookHint: 'Syncs app, editor & terminal',
+      modeLabel: 'Mode',
+      modes: { light: 'Light', dark: 'Dark' },
+      defaultBadge: 'Default',
+      settingsTitle: 'Settings',
+      settingsCollapsedLang: 'EN',
+      settingsCollapsedStatus: 'Status bar',
+      statusOn: 'On',
+      statusOff: 'Off',
+      langTitle: 'Language',
+      langDesc: 'Switches panel, status bar, tooltips, and messages. Saved across restarts.',
+      statusTitle: 'Show active palette in status bar',
+      statusOnPrefix: 'Shown as ',
+      statusOnSuffix: '. Click to toggle Light / Dark.',
+      statusOffDesc: 'Hidden. Switch mode above or run "Texzi: Show / Hide Status Bar Item" to restore.',
+      dnaTitle: 'Design DNA',
+      layersAria: 'Material hierarchy',
+      layers: ['Outer Wash', 'Opaque Paper', 'Raised Tab', 'Popover'],
+      swatches: [
+        ['paper', 'Paper'], ['ink-1', 'Ink'], ['iris', 'Iris'],
+        ['selected-bg', 'Selected'], ['success-fg', 'Celadon · Saved'], ['warning-fg', 'Apricot · Unsaved'],
+      ],
+      connecting: 'Connecting…',
+      queued: (s) => `Queued ${s}…`,
+      applying: (s) => `Applying ${s}…`,
+      applied: (s) => `Applied ${s}`,
+      applyError: (e) => `Failed to apply: ${e}`,
+      settingError: (e) => `Setting failed: ${e}`,
+      connectError: (e) => `Could not reach plugin worker: ${e}`,
+      cardAria: (name, tag) => `${name}, ${tag}`,
+    },
+    'zh-CN': {
+      docTitle: '折纸玻璃',
+      headerTitle: '折纸玻璃',
+      headerSub: 'Texzi · Origami Glass',
+      langAria: '界面语言',
+      lookTitle: '配色',
+      lookHint: '同时切换界面、编辑器与终端',
+      modeLabel: '明暗',
+      modes: { light: '浅色', dark: '深色' },
+      defaultBadge: '默认',
+      settingsTitle: '设置',
+      settingsCollapsedLang: '中文',
+      settingsCollapsedStatus: '状态栏配色',
+      statusOn: '显示',
+      statusOff: '隐藏',
+      langTitle: '界面语言',
+      langDesc: '切换面板、状态栏、提示与命令反馈语言，重启后保留偏好。',
+      statusTitle: '在状态栏显示当前配色',
+      statusOnPrefix: '显示为 ',
+      statusOnSuffix: '，点击可切换浅色 / 深色。',
+      statusOffDesc: '已隐藏。明暗与配色仍可在上方切换；也可运行命令「Texzi: Show / Hide Status Bar Item」重新打开。',
+      dnaTitle: '设计 DNA',
+      layersAria: '材质分层',
+      layers: ['外框洗色', '不透明纸面', '抬起标签', '浮层'],
+      swatches: [
+        ['paper', '纸面'], ['ink-1', '墨色'], ['iris', '鸢尾'],
+        ['selected-bg', '选中'], ['success-fg', '青瓷 · 已存'], ['warning-fg', '杏色 · 未存'],
+      ],
+      connecting: '正在连接…',
+      queued: (s) => `稍后应用 ${s}…`,
+      applying: (s) => `正在应用 ${s}…`,
+      applied: (s) => `已应用 ${s}`,
+      applyError: (e) => `应用失败：${e}`,
+      settingError: (e) => `设置失败：${e}`,
+      connectError: (e) => `无法连接插件进程：${e}`,
+      cardAria: (name, tag) => `${name}，${tag}`,
+    },
+  }
+
+  const normalizeLang = (raw) => {
+    if (typeof raw !== 'string') return 'en'
+    const v = raw.trim().toLowerCase().replace(/_/g, '-')
+    return (v === 'zh' || v === 'zh-cn' || v === 'zh-hans' || v === 'zh-sg' || v.startsWith('zh-hans-')) ? 'zh-CN' : 'en'
+  }
+
   const $ = (id) => document.getElementById(id)
   const root = document.documentElement
 
-  let S = null        // { palette, name, mode, appliedAt, statusBarVisible, collapsed, version, palettes }
+  let S = null        // { palette, name, mode, appliedAt, statusBarVisible, collapsed, language, version, palettes }
   let collapsed = {}  // { look?: boolean, settings?: boolean, dna?: boolean }
+  let lang = 'en'
+  let langBusy = false
+  let pendingLang = null
+  let queuedLang = null
   let busy = false
   let queued = null   // the latest choice made while an apply was running
   let dismiss = 0
+  let statusModel = { state: 'idle', kind: 'connecting' }
 
+  const L = () => I18N[lang] ?? I18N.en
   const pal = (id) => S.palettes.find((p) => p.id === id) ?? S.palettes[0]
-  const look = () => `${pal(S.palette).name} · ${MODE_LABEL[S.mode]}`
+  const palName = (p) => (lang === 'zh-CN' ? (p.nameZh || p.name) : (p.name || p.nameZh))
+  const palTag = (p) => shortTag(lang === 'zh-CN' ? (p.taglineZh || p.tagline) : (p.tagline || p.taglineZh))
+  const look = (pid = S.palette, mode = S.mode) => `${palName(pal(pid))} · ${L().modes[mode]}`
   const shortTag = (s) => (s || '').replace(/（[^）]*）/g, '').trim()
 
-  function status(state, text) {
-    clearTimeout(dismiss)
+  function renderStatus() {
+    const t = L()
+    const { state, kind, palette, mode, detail } = statusModel
     $('status').dataset.state = state
-    if (state === 'idle' && S?.version) {
+    if (kind === 'idle' && S?.version) {
       const span = document.createElement('span')
       span.className = 'ver'
       span.textContent = `Origami Glass v${S.version}`
       $('msg').replaceChildren(span)
-    } else {
-      $('msg').textContent = text ?? ''
+      return
     }
-    if (state === 'applied') dismiss = setTimeout(() => status('idle'), 5000)
+    let text = ''
+    if (kind === 'connecting') text = t.connecting
+    else if (kind === 'queued') text = t.queued(S ? look(palette, mode) : '')
+    else if (kind === 'applying') text = t.applying(S ? look(palette, mode) : '')
+    else if (kind === 'applied') text = t.applied(S ? look(palette, mode) : '')
+    else if (kind === 'applyError') text = t.applyError(detail ?? '')
+    else if (kind === 'settingError') text = t.settingError(detail ?? '')
+    else if (kind === 'connectError') text = t.connectError(detail ?? '')
+    $('msg').textContent = text
+  }
+
+  function setStatus(state, kind, params = {}) {
+    clearTimeout(dismiss)
+    dismiss = 0
+    statusModel = { state, kind, ...params }
+    renderStatus()
+    if (state === 'applied') {
+      dismiss = setTimeout(() => setStatus('idle', 'idle'), 5000)
+    }
+  }
+
+  function renderLanguageControls() {
+    const t = L()
+    const tabLang = pendingLang ?? lang
+    root.lang = lang
+    document.title = t.docTitle
+    $('h-title').textContent = t.headerTitle
+    $('h-sub').textContent = t.headerSub
+    $('lang-quick').setAttribute('aria-label', t.langAria)
+    $('h-look').textContent = t.lookTitle
+    $('h-mode').textContent = t.modeLabel
+    $('h-settings').textContent = t.settingsTitle
+    $('lang-t1').textContent = t.langTitle
+    $('lang-t2').textContent = t.langDesc
+    $('opt-t1').textContent = t.statusTitle
+    $('h-dna').textContent = t.dnaTitle
+    $('layers').setAttribute('aria-label', t.layersAria)
+    for (let i = 0; i < 4; i++) $(`l${i}-txt`).textContent = t.layers[i]
+
+    for (const group of [$('lang-quick'), $('lang-seg')]) {
+      for (const b of group.children) {
+        const checked = b.dataset.lang === lang
+        b.setAttribute('aria-checked', String(checked))
+        b.tabIndex = b.dataset.lang === tabLang ? 0 : -1
+        if (langBusy) b.setAttribute('aria-disabled', 'true')
+        else b.removeAttribute('aria-disabled')
+      }
+    }
   }
 
   function renderFolds() {
+    const t = L()
     for (const sec of document.querySelectorAll('.fold')) {
       const k = sec.dataset.k
       const closed = Boolean(collapsed[k])
@@ -467,17 +634,20 @@ button { font: inherit; color: inherit; }
       chip.textContent = look()
       fsLook.replaceChildren(chip)
     } else {
-      fsLook.textContent = '同时切换界面、编辑器与终端'
+      fsLook.textContent = t.lookHint
     }
 
     const fsSet = $('fs-settings')
     if (collapsed.settings) {
+      const langChip = document.createElement('span')
+      langChip.className = 'sumchip'
+      langChip.textContent = t.settingsCollapsedLang
       const lbl = document.createElement('span')
-      lbl.textContent = '状态栏配色'
+      lbl.textContent = t.settingsCollapsedStatus
       const chip = document.createElement('span')
       chip.className = 'sumchip'
-      chip.textContent = S.statusBarVisible ? '显示' : '隐藏'
-      fsSet.replaceChildren(lbl, chip)
+      chip.textContent = S.statusBarVisible ? t.statusOn : t.statusOff
+      fsSet.replaceChildren(langChip, lbl, chip)
     } else {
       fsSet.replaceChildren()
     }
@@ -495,6 +665,7 @@ button { font: inherit; color: inherit; }
   }
 
   function renderSettings() {
+    const t = L()
     const on = S.statusBarVisible !== false
     $('sw').setAttribute('aria-checked', String(on))
     const desc = $('opt-t2')
@@ -503,17 +674,17 @@ button { font: inherit; color: inherit; }
       chip.className = 'kbdchip'
       chip.textContent = `◇ ${look()}`
       desc.replaceChildren(
-        document.createTextNode('显示为 '),
+        document.createTextNode(t.statusOnPrefix),
         chip,
-        document.createTextNode('，点击可切换浅色 / 深色。')
+        document.createTextNode(t.statusOnSuffix)
       )
     } else {
-      desc.textContent = '已隐藏。明暗与配色仍可在上方切换；也可用命令「Texzi：显示 / 隐藏状态栏配色」重新打开。'
+      desc.textContent = t.statusOffDesc
     }
   }
 
   function paint() {
-    const p = pal(S.palette), t = p[S.mode]
+    const p = pal(S.palette), t = p[S.mode], copy = L()
     for (const [k, v] of Object.entries(t)) root.style.setProperty(`--t-${k}`, v)
     root.dataset.mode = S.mode
     root.classList.toggle('dark', S.mode === 'dark')
@@ -523,8 +694,11 @@ button { font: inherit; color: inherit; }
     $('rm').textContent = t['ribbon-middle']
     $('re').textContent = t['ribbon-end']
 
+    renderLanguageControls()
+
     for (const b of $('seg').children) {
       const on = b.dataset.mode === S.mode
+      b.textContent = copy.modes[b.dataset.mode]
       b.setAttribute('aria-checked', String(on))
       b.tabIndex = on ? 0 : -1
     }
@@ -533,10 +707,11 @@ button { font: inherit; color: inherit; }
     renderSwatches(t)
     renderCards()
     renderFolds()
+    renderStatus()
   }
 
   function renderSwatches(t) {
-    $('swatches').replaceChildren(...SWATCHES.map(([k, label]) => {
+    $('swatches').replaceChildren(...L().swatches.map(([k, label]) => {
       const el = document.createElement('div'); el.className = 'sw'
       const chip = document.createElement('i'); chip.style.background = t[k]
       const s = document.createElement('span')
@@ -549,9 +724,12 @@ button { font: inherit; color: inherit; }
   function renderCards() {
     const host = $('cards')
     const focused = document.activeElement?.dataset?.id
+    const copy = L()
     host.replaceChildren(...S.palettes.map((p) => {
       const t = p[S.mode]
       const on = p.id === S.palette
+      const name = palName(p)
+      const tag = palTag(p)
       const b = document.createElement('button')
       b.type = 'button'
       b.className = 'card'; b.dataset.id = p.id
@@ -578,13 +756,13 @@ button { font: inherit; color: inherit; }
         </div>
         <span class="zr" aria-hidden="true"></span>`
       b.querySelector('img').src = `icons/${p.id}.png`
-      b.querySelector('.n').textContent = p.name
+      b.querySelector('.n').textContent = name
       if (p.isDefault) {
-        const d = document.createElement('span'); d.className = 'default'; d.textContent = '默认'
+        const d = document.createElement('span'); d.className = 'default'; d.textContent = copy.defaultBadge
         b.querySelector('.name').insertBefore(d, b.querySelector('.check'))
       }
-      b.querySelector('.tag').textContent = shortTag(p.tagline)
-      b.setAttribute('aria-label', `${p.name}，${shortTag(p.tagline)}`)
+      b.querySelector('.tag').textContent = tag
+      b.setAttribute('aria-label', copy.cardAria(name, tag))
       b.addEventListener('click', () => apply(p.id, S.mode))
       return b
     }))
@@ -595,17 +773,17 @@ button { font: inherit; color: inherit; }
     if (!S) return
     if (busy) {
       queued = { palette, mode }
-      status('busy', `稍后应用 ${pal(palette).name} · ${MODE_LABEL[mode]}…`)
+      setStatus('busy', 'queued', { palette, mode })
       return
     }
     busy = true
     $('cards').querySelector(`[data-id="${palette}"]`)?.setAttribute('aria-busy', 'true')
-    status('busy', `正在应用 ${pal(palette).name} · ${MODE_LABEL[mode]}…`)
+    setStatus('busy', 'applying', { palette, mode })
     try {
       const r = await orca.plugin.request('texzi.apply', { palette, mode }, { timeoutMs: 20000 })
       onApplied(r)
     } catch (err) {
-      status('error', `应用失败：${err?.code || err?.message || err}`)
+      setStatus('error', 'applyError', { detail: err?.code || err?.message || String(err) })
       renderCards()
     } finally {
       busy = false
@@ -619,6 +797,7 @@ button { font: inherit; color: inherit; }
 
   function onApplied(r) {
     if (!r || r.superseded) return
+    if (r.language) lang = normalizeLang(r.language)
     S = {
       ...S,
       palette: r.palette,
@@ -626,10 +805,59 @@ button { font: inherit; color: inherit; }
       mode: r.mode,
       appliedAt: r.appliedAt,
       statusBarVisible: r.statusBarVisible ?? S.statusBarVisible,
+      language: lang,
       version: r.version ?? S.version,
     }
     paint()
-    status('applied', `已应用 ${look()}`)
+    setStatus('applied', 'applied', { palette: S.palette, mode: S.mode })
+  }
+
+  async function switchLanguage(nextLang, { focusGroup = null } = {}) {
+    const normalized = normalizeLang(nextLang)
+    if (!S) return
+    if (langBusy) {
+      if (normalized === pendingLang) {
+        queuedLang = null
+      } else {
+        queuedLang = { lang: normalized, focusGroup }
+      }
+      return
+    }
+    if (normalized === lang) return
+    const hadFocusInGroup = Boolean(focusGroup && focusGroup.contains(document.activeElement))
+    langBusy = true
+    pendingLang = normalized
+    renderLanguageControls()
+    if (hadFocusInGroup) {
+      focusGroup.querySelector(`[data-lang="${normalized}"]`)?.focus()
+    }
+    let succeeded = false
+    try {
+      const r = await orca.plugin.request('texzi.language.set', { language: normalized }, { timeoutMs: 10000 })
+      lang = normalizeLang(r?.language ?? normalized)
+      S = { ...S, language: lang, name: r?.name ?? S.name }
+      succeeded = true
+    } catch (err) {
+      queuedLang = null
+      setStatus('error', 'settingError', { detail: err?.code || err?.message || String(err) })
+    } finally {
+      const stayInGroup = Boolean(focusGroup && focusGroup.contains(document.activeElement))
+      langBusy = false
+      pendingLang = null
+      if (succeeded) {
+        paint()
+      } else {
+        renderLanguageControls()
+      }
+      if (stayInGroup) {
+        focusGroup.querySelector(`[data-lang="${lang}"]`)?.focus()
+      }
+      if (succeeded && queuedLang) {
+        const q = queuedLang
+        queuedLang = null
+        void switchLanguage(q.lang, { focusGroup: stayInGroup ? q.focusGroup : null })
+      }
+    }
   }
 
   async function toggleStatusBar() {
@@ -642,7 +870,7 @@ button { font: inherit; color: inherit; }
       renderSettings()
       renderFolds()
     } catch (err) {
-      status('error', `设置失败：${err?.code || err?.message || err}`)
+      setStatus('error', 'settingError', { detail: err?.code || err?.message || String(err) })
     } finally {
       $('sw').disabled = false
     }
@@ -664,6 +892,21 @@ button { font: inherit; color: inherit; }
       collapsed[k] = !collapsed[k]
       renderFolds()
       void saveCollapsed()
+    })
+  }
+
+  // Language quick switcher & Settings segmented switcher
+  for (const group of [$('lang-quick'), $('lang-seg')]) {
+    group.addEventListener('click', (e) => {
+      const next = e.target.closest('button')?.dataset.lang
+      if (next && S) void switchLanguage(next, { focusGroup: group })
+    })
+    group.addEventListener('keydown', (e) => {
+      if (!S || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return
+      e.preventDefault()
+      const base = queuedLang?.lang ?? pendingLang ?? lang
+      const next = base === 'zh-CN' ? 'en' : 'zh-CN'
+      void switchLanguage(next, { focusGroup: group })
     })
   }
 
@@ -706,6 +949,21 @@ button { font: inherit; color: inherit; }
     renderSettings()
     renderFolds()
   })
+  orca.plugin.on('texzi.language', (r) => {
+    if (!r) return
+    const focusedLangGroup = [$('lang-quick'), $('lang-seg')].find((g) => g.contains(document.activeElement))
+    lang = normalizeLang(r.language)
+    if (S) {
+      S = { ...S, language: lang, name: r.name ?? S.name }
+      paint()
+    } else {
+      renderLanguageControls()
+      renderStatus()
+    }
+    if (focusedLangGroup) {
+      focusedLangGroup.querySelector(`[data-lang="${lang}"]`)?.focus()
+    }
+  })
   orca.plugin.on('texzi.collapsed', (next) => {
     if (!next || typeof next !== 'object') return
     collapsed = { ...next }
@@ -714,10 +972,11 @@ button { font: inherit; color: inherit; }
 
   orca.plugin.request('texzi.state').then((s) => {
     S = s
+    lang = normalizeLang(s.language)
     collapsed = s.collapsed && typeof s.collapsed === 'object' ? { ...s.collapsed } : {}
+    statusModel = { state: 'idle', kind: 'idle' }
     paint()
-    status('idle')
-  }, (err) => status('error', `无法连接插件进程：${err?.code || err?.message || err}`))
+  }, (err) => setStatus('error', 'connectError', { detail: err?.code || err?.message || String(err) }))
 })()
 </script>
 </body>
